@@ -1,11 +1,14 @@
 package com.qamadeeasy.pages;
 
 import com.qamadeeasy.config.ConfigReader;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.Map;
 
 /** Text box, switch, checkbox, dropdown and a delayed message for wait practice. */
 public class FormsPage extends BasePage {
@@ -19,9 +22,35 @@ public class FormsPage extends BasePage {
         return text("typed_text");
     }
 
+    /**
+     * Taps the switch and waits until its state has changed (the switch animates).
+     * On iOS a tap in the middle of a switch is sometimes ignored, so if nothing changed,
+     * tap again near the switch's right edge with the "mobile: tap" command.
+     */
     public FormsPage toggleNotifications() {
+        boolean before = isNotificationsOn();
         tap("notifications_switch");
+        if (stateChangedFrom(before)) {
+            return this;
+        }
+        if (!ConfigReader.isAndroid()) {
+            WebElement toggle = find("notifications_switch");
+            driver.executeScript("mobile: tap", Map.of(
+                    "elementId", ((RemoteWebElement) toggle).getId(),
+                    "x", toggle.getSize().getWidth() - 10,
+                    "y", toggle.getSize().getHeight() / 2));
+            stateChangedFrom(before);
+        }
         return this;
+    }
+
+    private boolean stateChangedFrom(boolean before) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isNotificationsOn() != before);
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     /**

@@ -96,6 +96,13 @@ public abstract class BasePage {
         if (!keys.isEmpty()) {
             keys.get(0).click();
         }
+        // The keyboard slides away with an animation; wait until it has gone,
+        // so the next tap does not land on the keyboard while it is still moving.
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> !keyboard.isKeyboardShown());
+        } catch (TimeoutException e) {
+            // Still open (no Done/Return key on this keyboard): carry on, the next scroll usually closes it
+        }
     }
 
     /** Swipes up until the element is on screen, at most maxSwipes times. Works on both platforms. */

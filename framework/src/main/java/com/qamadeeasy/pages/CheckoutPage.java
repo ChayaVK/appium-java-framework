@@ -57,6 +57,7 @@ public class CheckoutPage extends BasePage {
 
     /** Taps Place order. Use orderPlaced() or errorFor() afterwards to check the result. */
     public CheckoutPage tapPlaceOrder() {
+        hideKeyboard();
         scrollTo("place_order_button", 5);
         tap("place_order_button");
         return this;

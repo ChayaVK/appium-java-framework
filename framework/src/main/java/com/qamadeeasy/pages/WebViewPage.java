@@ -44,19 +44,22 @@ public class WebViewPage extends BasePage {
         return contexts().getContext();
     }
 
-    // Inside the web view, normal Selenium locators work, just like on a website.
+    // Inside the web view, web locators work, just like on a website.
+    // Use CSS selectors (or XPath): "#web-title" means "the element whose id is web-title".
+    // On Android, By.id("web-title") is rejected inside a web view with "invalid locator",
+    // because the browser driver there accepts only CSS, XPath, link text and tag name.
     public String webTitle() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("web-title"))).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#web-title"))).getText();
     }
 
     public WebViewPage greet(String name) {
-        driver.findElement(By.id("web-name")).sendKeys(name);
-        driver.findElement(By.id("greet-button")).click();
+        driver.findElement(By.cssSelector("#web-name")).sendKeys(name);
+        driver.findElement(By.cssSelector("#greet-button")).click();
         return this;
     }
 
     public String greeting() {
-        wait.until(d -> !d.findElement(By.id("greeting")).getText().isEmpty());
-        return driver.findElement(By.id("greeting")).getText();
+        wait.until(d -> !d.findElement(By.cssSelector("#greeting")).getText().isEmpty());
+        return driver.findElement(By.cssSelector("#greeting")).getText();
     }
 }

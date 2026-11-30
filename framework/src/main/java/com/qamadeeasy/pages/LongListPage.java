@@ -22,7 +22,7 @@ public class LongListPage extends BasePage {
     /**
      * Platform-native scrolling, which is faster than swiping in a loop.
      * Android: UiScrollable asks UiAutomator2 to scroll the list until the row appears.
-     * iOS: the "mobile: scroll" command asks XCUITest to scroll until the row is visible.
+     * iOS: the "mobile: scroll" command asks XCUITest to scroll the list, one screen at a time.
      */
     public String scrollToItemNatively(int number) {
         String rowId = "list_item_" + number;
@@ -32,8 +32,11 @@ public class LongListPage extends BasePage {
                             + ".scrollIntoView(new UiSelector().description(\"" + rowId + "\"))"));
             return row.getText();
         }
-        WebElement row = driver.findElement(id(rowId));
-        driver.executeScript("mobile: scroll", Map.of("elementId", ((RemoteWebElement) row).getId(), "toVisible", true));
+        // iOS: "mobile: scroll" scrolls the list one screen in the given direction; repeat until the row is visible.
+        WebElement list = find("long_list");
+        for (int i = 0; i < 15 && !isVisible(rowId, 1); i++) {
+            driver.executeScript("mobile: scroll", Map.of("elementId", ((RemoteWebElement) list).getId(), "direction", "down"));
+        }
         return find(rowId).getText();
     }
 
