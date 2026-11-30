@@ -11,4 +11,5 @@ mvn -B test -Dplatform=android -Dsuite=tour.xml | tail -40
 mvn -B test -Dplatform=android -Dsuite=smoke.xml > tour/android_smoke_console.txt 2>&1; tail -30 tour/android_smoke_console.txt
 cp -r reports tour/android_reports || true
 # Inspector pictures: the script fills in the capabilities and starts the session itself
-node ../docs-tools/inspector.mjs tour/inspector "$(pwd)/apps/QAMadeEasyShop.apk" || true
+mkdir -p $HOME/apps && cp apps/QAMadeEasyShop.apk $HOME/apps/
+node ../docs-tools/inspector.mjs tour/inspector "$HOME/apps/QAMadeEasyShop.apk" || true

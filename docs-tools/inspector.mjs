@@ -6,7 +6,7 @@ const out = process.argv[2] || 'tour/inspector';
 const apk = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1500, height: 940 } });
+const p = await b.newPage({ viewport: { width: 1680, height: 1000 } });
 const shot = async (n) => { try { await p.screenshot({ path: `${out}/${n}.png` }); fs.writeFileSync(`${out}/${n}.html`, await p.content()); console.log('shot', n); } catch (e) { console.log('shot failed', n, e.message); } };
 const tryit = async (label, fn) => { try { await fn(); console.log('ok', label); } catch (e) { console.log('FAILED', label, e.message.split('\n')[0]); } };
 await p.goto('http://127.0.0.1:4723/inspector', { waitUntil: 'networkidle' });
@@ -34,7 +34,12 @@ await shot('i03_caps');
 await tryit('start session', async () => { await p.locator('#btnStartSession').click(); });
 await p.waitForTimeout(30000);
 await shot('i04_session');
-await tryit('select login_button in tree', async () => { await p.getByText('login_button', { exact: false }).first().click(); });
-await p.waitForTimeout(3000);
+await tryit('tap Login button in the screenshot', async () => {
+  const img = p.locator('#screenshot');
+  const box = await img.boundingBox();
+  // The Login button's centre is at 50% of the width and 46% of the height of the Android screen
+  await p.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.462);
+});
+await p.waitForTimeout(4000);
 await shot('i05_selected');
 await b.close();
