@@ -2,8 +2,10 @@
 # Docs only: runs the repository's Jenkinsfile in a throwaway Jenkins on the GitHub runner, against the emulator.
 set -x
 REPO=$(cd .. && pwd)
-# Jenkins checks out the branch main from this folder; the CI checkout is a detached commit, so name it
-git -C "$REPO" checkout -B main
+# Jenkins checks out branch main from a local Git repository; the CI checkout is shallow, so make a plain copy
+rm -rf $HOME/src && cp -r "$REPO" $HOME/src && rm -rf $HOME/src/.git
+git -C $HOME/src init -q -b main && git -C $HOME/src add -A && git -C $HOME/src -c user.email=ci@example.com -c user.name=ci commit -qm "source"
+SRC=$HOME/src
 JH=$HOME/jenkins_home; mkdir -p $JH/init.groovy.d
 adb shell settings put global hide_error_dialogs 1
 sudo mkdir -p /opt/qamadeeasy/apps && sudo cp apps/QAMadeEasyShop.apk /opt/qamadeeasy/apps/ && sudo chmod -R a+r /opt/qamadeeasy
@@ -20,7 +22,7 @@ j.setAuthorizationStrategy(new hudson.security.AuthorizationStrategy.Unsecured()
 j.setCrumbIssuer(null)
 j.setNumExecutors(1)
 def job = j.createProject(WorkflowJob, 'appium-tests')
-def scm = new GitSCM(GitSCM.createRepoList('file://$REPO', null), [new BranchSpec('*/main')], null, null, [])
+def scm = new GitSCM(GitSCM.createRepoList('file://$SRC', null), [new BranchSpec('*/main')], null, null, [])
 job.setDefinition(new CpsScmFlowDefinition(scm, 'Jenkinsfile'))
 j.save()
 GROOVY
