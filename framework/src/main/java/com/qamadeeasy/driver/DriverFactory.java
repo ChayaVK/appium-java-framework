@@ -68,6 +68,9 @@ public final class DriverFactory {
         // Give Appium more time and more tries to connect to web views (used by WebViewTests)
         options.amend("appium:webviewConnectTimeout", 20000);
         options.amend("appium:webviewConnectRetries", 20);
+        // On newer iOS versions the web page can be listed under a WebKit process name instead of
+        // the app's bundle ID; "*" tells Appium to look at every app's web pages (fine on a test device).
+        options.amend("appium:additionalWebviewBundleIds", java.util.List.of("*"));
         String version = ConfigReader.get("ios.platformVersion");
         if (!version.isEmpty()) {
             options.setPlatformVersion(version);
