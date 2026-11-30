@@ -37,8 +37,8 @@ await shot('i04_session');
 await tryit('tap Login button in the screenshot', async () => {
   const img = p.locator('#screenshot');
   const box = await img.boundingBox();
-  // The Login button's centre is at 50% of the width and 46% of the height of the Android screen
-  await p.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.462);
+  // The Login button spans most of the width at 46% of the screen height
+  await p.mouse.click(box.x + box.width * 0.15, box.y + box.height * 0.462);   // the button's left part, away from its text
 });
 await p.waitForTimeout(4000);
 await shot('i05_selected');
