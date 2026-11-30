@@ -86,4 +86,5 @@ jobs:
         run: |
           appium --log appium.log > /dev/null 2>&1 &
           sleep 8
+          mvn -B test -Dtest=FirstIosTest -Dudid=$IOS_UDID
           mvn -B test -Dsuite=ios.xml -Dudid=$IOS_UDID
