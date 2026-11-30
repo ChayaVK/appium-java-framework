@@ -7,6 +7,7 @@ pipeline {
     parameters {
         choice(name: 'PLATFORM', choices: ['android', 'ios'], description: 'Which platform to test')
         choice(name: 'SUITE', choices: ['regression.xml', 'smoke.xml'], description: 'TestNG suite to run')
+        string(name: 'APP_SOURCE', defaultValue: '/opt/qamadeeasy/apps', description: 'Folder on the agent that holds QAMadeEasyShop.apk and/or QAMadeEasyShop.app')
     }
 
     options {
@@ -22,20 +23,20 @@ pipeline {
         }
         stage('Get the practice app') {
             steps {
-                // Copy the app into framework/apps; change this step if your app comes from elsewhere
-                sh 'ls -la framework/apps'
-            }
-        }
-        stage('Start Appium') {
-            steps {
-                sh 'nohup appium --log framework/appium.log --allow-insecure uiautomator2:chromedriver_autodownload > /dev/null 2>&1 &'
-                sh 'sleep 8'
+                // The app files are not in Git, so copy them from a folder on the agent into framework/apps
+                sh 'cp -R "$APP_SOURCE"/QAMadeEasyShop.* framework/apps/ && ls -la framework/apps'
             }
         }
         stage('Run tests') {
             steps {
                 dir('framework') {
-                    sh "mvn -B test -Dplatform=${params.PLATFORM} -Dsuite=${params.SUITE}"
+                    // Appium is started in the same step as the tests: Jenkins stops background
+                    // processes when the step that started them ends.
+                    sh '''
+                        appium --log appium.log --allow-insecure uiautomator2:chromedriver_autodownload > /dev/null 2>&1 &
+                        sleep 8
+                        mvn -B test -Dplatform=$PLATFORM -Dsuite=$SUITE
+                    '''
                 }
             }
         }

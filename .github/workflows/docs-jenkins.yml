@@ -1,0 +1,43 @@
+# Docs only: proves the Jenkinsfile works by running it in a throwaway Jenkins next to an Android emulator.
+name: Docs Jenkins check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  jenkins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: framework
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Appium and the UiAutomator2 driver
+        run: |
+          npm install -g appium@3
+          appium driver install uiautomator2
+      - name: Download the practice app
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release download app-latest --pattern 'QAMadeEasyShop.apk' --dir apps --clobber
+      - name: Enable KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the Jenkinsfile in Jenkins
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          working-directory: framework
+          script: ../docs-tools/jenkins-check.sh
