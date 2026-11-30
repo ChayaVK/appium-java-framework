@@ -37,6 +37,7 @@ public class TestListener implements ITestListener {
         if (DriverManager.hasDriver()) {
             try {
                 ScreenshotUtil.saveAsFile(result.getMethod().getMethodName());
+                savePageSource(result.getMethod().getMethodName());
                 ExtentManager.getTest().fail(result.getThrowable(),
                         MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtil.asBase64()).build());
                 return;
@@ -45,6 +46,21 @@ public class TestListener implements ITestListener {
             }
         }
         ExtentManager.getTest().fail(result.getThrowable());
+    }
+
+    /** Saves the screen's element tree next to the screenshot; it shows exactly what Appium could see. */
+    private void savePageSource(String testName) {
+        try {
+            String source = DriverManager.getDriver().getPageSource();
+            java.nio.file.Path folder = java.nio.file.Path.of("screenshots");
+            java.nio.file.Files.createDirectories(folder);
+            java.nio.file.Files.writeString(folder.resolve(testName + "_page_source.xml"), source);
+            if (Boolean.getBoolean("print.pagesource")) {
+                LOG.error("Page source at failure:\n{}", source.length() > 6000 ? source.substring(0, 6000) : source);
+            }
+        } catch (Exception e) {
+            LOG.warn("Could not save the page source: {}", e.getMessage());
+        }
     }
 
     @Override

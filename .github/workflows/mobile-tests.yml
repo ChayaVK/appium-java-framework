@@ -15,6 +15,10 @@ on:
         type: choice
         options: [regression.xml, smoke.xml]
         default: regression.xml
+      debug:
+        description: 'Print page source, device log and Appium log when tests fail'
+        type: boolean
+        default: false
   push:
     paths:
       - 'framework/**'
@@ -65,10 +69,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: framework
-          script: |
-            appium --log appium.log --allow-insecure uiautomator2:chromedriver_autodownload > /dev/null 2>&1 &
-            sleep 8
-            mvn -B test -Dplatform=android -Dsuite=${{ inputs.suite || 'regression.xml' }}
+          script: ./ci/run-android-tests.sh ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
       - name: Upload report, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
