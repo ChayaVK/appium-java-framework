@@ -14,12 +14,14 @@ import java.util.Set;
  */
 public class WebViewPage extends BasePage {
 
+    private static final String WEBVIEW_NATIVE_LABEL = "webview_native_label";
+
     private SupportsContextSwitching contexts() {
         return (SupportsContextSwitching) driver;
     }
 
     public String nativeLabel() {
-        return text("webview_native_label");
+        return text(WEBVIEW_NATIVE_LABEL);
     }
 
     /** All contexts Appium can see, for example [NATIVE_APP, WEBVIEW_com.qamadeeasy.shop]. */

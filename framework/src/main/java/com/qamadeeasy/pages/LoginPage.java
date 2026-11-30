@@ -9,6 +9,7 @@ public class LoginPage extends BasePage {
     private static final String LOGIN_BUTTON = "login_button";
     private static final String ERROR = "login_error";
     private static final String SHOW_PASSWORD = "show_password_toggle";
+    private static final String PASSWORD_VISIBILITY = "password_visibility";
 
     public boolean isOpen() {
         return isVisible(TITLE, 20);
@@ -55,6 +56,6 @@ public class LoginPage extends BasePage {
 
     /** "Password is hidden" or "Password is visible". */
     public String passwordVisibility() {
-        return text("password_visibility");
+        return text(PASSWORD_VISIBILITY);
     }
 }

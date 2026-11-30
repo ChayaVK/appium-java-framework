@@ -10,13 +10,17 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
  */
 public class AlertsPage extends BasePage {
 
+    private static final String SIMPLE_ALERT_BUTTON = "simple_alert_button";
+    private static final String CONFIRM_ALERT_BUTTON = "confirm_alert_button";
+    private static final String ALERT_RESULT = "alert_result";
+
     public AlertsPage showSimpleAlert() {
-        tap("simple_alert_button");
+        tap(SIMPLE_ALERT_BUTTON);
         return this;
     }
 
     public AlertsPage showConfirmAlert() {
-        tap("confirm_alert_button");
+        tap(CONFIRM_ALERT_BUTTON);
         return this;
     }
 
@@ -37,11 +41,11 @@ public class AlertsPage extends BasePage {
     }
 
     public String result() {
-        return text("alert_result");
+        return text(ALERT_RESULT);
     }
 
     public AlertsPage waitForResult(String expected) {
-        waitForText("alert_result", expected);
+        waitForText(ALERT_RESULT, expected);
         return this;
     }
 }

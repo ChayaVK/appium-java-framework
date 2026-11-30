@@ -12,6 +12,10 @@ public class ProductsPage extends BasePage {
     private static final String BADGE = "cart_badge";
     private static final String MENU = "menu_button";
     private static final String NO_RESULTS = "no_results";
+    private static final String PRODUCT_NAME_PREFIX = "product_name_";
+    private static final String PRODUCT_PRICE_PREFIX = "product_price_";
+    private static final String ADD_TO_CART_PREFIX = "add_to_cart_";
+    private static final String REMOVE_FROM_CART_PREFIX = "remove_from_cart_";
 
     public boolean isOpen() {
         return isVisible(SEARCH, 20) && "Products".equals(text(TITLE));
@@ -41,31 +45,31 @@ public class ProductsPage extends BasePage {
     }
 
     public String productName(int productId) {
-        return text("product_name_" + productId);
+        return text(PRODUCT_NAME_PREFIX + productId);
     }
 
     public String productPrice(int productId) {
-        return text("product_price_" + productId);
+        return text(PRODUCT_PRICE_PREFIX + productId);
     }
 
     /** Distance of a product's price from the top of the screen. Used to check the sort order. */
     public int priceY(int productId) {
-        return find("product_price_" + productId).getLocation().getY();
+        return find(PRODUCT_PRICE_PREFIX + productId).getLocation().getY();
     }
 
     public ProductsPage addToCart(int productId) {
-        scrollTo("add_to_cart_" + productId, 6);
-        tap("add_to_cart_" + productId);
+        scrollTo(ADD_TO_CART_PREFIX + productId, 6);
+        tap(ADD_TO_CART_PREFIX + productId);
         return this;
     }
 
     public ProductsPage removeFromList(int productId) {
-        tap("remove_from_cart_" + productId);
+        tap(REMOVE_FROM_CART_PREFIX + productId);
         return this;
     }
 
     public boolean isInCart(int productId) {
-        return isVisible("remove_from_cart_" + productId, 5);
+        return isVisible(REMOVE_FROM_CART_PREFIX + productId, 5);
     }
 
     public String cartBadge() {
@@ -77,8 +81,8 @@ public class ProductsPage extends BasePage {
     }
 
     public ProductDetailsPage openProduct(int productId) {
-        scrollTo("product_name_" + productId, 6);
-        tap("product_name_" + productId);
+        scrollTo(PRODUCT_NAME_PREFIX + productId, 6);
+        tap(PRODUCT_NAME_PREFIX + productId);
         return new ProductDetailsPage();
     }
 

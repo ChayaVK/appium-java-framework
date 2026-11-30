@@ -3,42 +3,52 @@ package com.qamadeeasy.pages;
 /** The menu: links to the practice screens, About and Logout. */
 public class MenuPage extends BasePage {
 
+    private static final String WELCOME_TEXT = "welcome_text";
+    private static final String MENU_FORMS = "menu_forms";
+    private static final String MENU_GESTURES = "menu_gestures";
+    private static final String MENU_LONG_LIST = "menu_long_list";
+    private static final String MENU_ALERTS = "menu_alerts";
+    private static final String MENU_WEBVIEW = "menu_webview";
+    private static final String MENU_ABOUT = "menu_about";
+    private static final String APP_VERSION = "app_version";
+    private static final String LOGOUT_BUTTON = "logout_button";
+
     public String welcomeText() {
-        return text("welcome_text");
+        return text(WELCOME_TEXT);
     }
 
     public FormsPage openForms() {
-        tap("menu_forms");
+        tap(MENU_FORMS);
         return new FormsPage();
     }
 
     public GesturesPage openGestures() {
-        tap("menu_gestures");
+        tap(MENU_GESTURES);
         return new GesturesPage();
     }
 
     public LongListPage openLongList() {
-        tap("menu_long_list");
+        tap(MENU_LONG_LIST);
         return new LongListPage();
     }
 
     public AlertsPage openAlerts() {
-        tap("menu_alerts");
+        tap(MENU_ALERTS);
         return new AlertsPage();
     }
 
     public WebViewPage openWebView() {
-        tap("menu_webview");
+        tap(MENU_WEBVIEW);
         return new WebViewPage();
     }
 
     public String openAboutAndReadVersion() {
-        tap("menu_about");
-        return text("app_version");
+        tap(MENU_ABOUT);
+        return text(APP_VERSION);
     }
 
     public LoginPage logout() {
-        tap("logout_button");
+        tap(LOGOUT_BUTTON);
         return new LoginPage();
     }
 }

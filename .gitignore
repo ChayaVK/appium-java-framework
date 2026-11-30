@@ -14,6 +14,7 @@ framework/apps/*.zip
 *.iml
 .vscode/
 .DS_Store
+# The learning project (Complete Guide)
 learning/target/
 learning/apps/*.apk
 learning/apps/*.app

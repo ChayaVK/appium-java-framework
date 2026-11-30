@@ -3,53 +3,63 @@ package com.qamadeeasy.pages;
 /** One product: name, price, description, quantity and Add to cart. */
 public class ProductDetailsPage extends BasePage {
 
+    private static final String DETAILS_NAME = "details_name";
+    private static final String DETAILS_PRICE = "details_price";
+    private static final String DETAILS_DESCRIPTION = "details_description";
+    private static final String QTY_VALUE = "qty_value";
+    private static final String QTY_PLUS = "qty_plus";
+    private static final String QTY_MINUS = "qty_minus";
+    private static final String DETAILS_ADD_TO_CART = "details_add_to_cart";
+    private static final String ADDED_MESSAGE = "added_message";
+    private static final String BACK_BUTTON = "back_button";
+
     public String name() {
-        return text("details_name");
+        return text(DETAILS_NAME);
     }
 
     public String price() {
-        return text("details_price");
+        return text(DETAILS_PRICE);
     }
 
     public String description() {
-        return text("details_description");
+        return text(DETAILS_DESCRIPTION);
     }
 
     public String quantity() {
-        return text("qty_value");
+        return text(QTY_VALUE);
     }
 
     public ProductDetailsPage increaseQuantity(int times) {
         for (int i = 0; i < times; i++) {
-            tap("qty_plus");
+            tap(QTY_PLUS);
         }
         return this;
     }
 
     public ProductDetailsPage decreaseQuantity() {
-        tap("qty_minus");
+        tap(QTY_MINUS);
         return this;
     }
 
     public boolean isPlusEnabled() {
-        return isEnabled("qty_plus");
+        return isEnabled(QTY_PLUS);
     }
 
     public boolean isMinusEnabled() {
-        return isEnabled("qty_minus");
+        return isEnabled(QTY_MINUS);
     }
 
     public ProductDetailsPage addToCart() {
-        tap("details_add_to_cart");
+        tap(DETAILS_ADD_TO_CART);
         return this;
     }
 
     public String addedMessage() {
-        return text("added_message");
+        return text(ADDED_MESSAGE);
     }
 
     public ProductsPage goBack() {
-        tap("back_button");
+        tap(BACK_BUTTON);
         return new ProductsPage();
     }
 }

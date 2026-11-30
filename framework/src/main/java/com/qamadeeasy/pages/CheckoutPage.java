@@ -5,23 +5,34 @@ import com.qamadeeasy.utils.Gestures;
 /** Checkout form: delivery details, payment method and Place order. */
 public class CheckoutPage extends BasePage {
 
+    private static final String NAME_INPUT = "name_input";
+    private static final String PHONE_INPUT = "phone_input";
+    private static final String ADDRESS_INPUT = "address_input";
+    private static final String PINCODE_INPUT = "pincode_input";
+    private static final String PAYMENT_PREFIX = "payment_";
+    private static final String SELECTED_PAYMENT = "selected_payment";
+    private static final String CHECKOUT_COD_FEE = "checkout_cod_fee";
+    private static final String CHECKOUT_TO_PAY = "checkout_to_pay";
+    private static final String PLACE_ORDER_BUTTON = "place_order_button";
+    private static final String ERROR_SUFFIX = "_error";
+
     public CheckoutPage enterName(String name) {
-        type("name_input", name);
+        type(NAME_INPUT, name);
         return this;
     }
 
     public CheckoutPage enterPhone(String phone) {
-        type("phone_input", phone);
+        type(PHONE_INPUT, phone);
         return this;
     }
 
     public CheckoutPage enterAddress(String address) {
-        type("address_input", address);
+        type(ADDRESS_INPUT, address);
         return this;
     }
 
     public CheckoutPage enterPincode(String pincode) {
-        type("pincode_input", pincode);
+        type(PINCODE_INPUT, pincode);
         return this;
     }
 
@@ -36,30 +47,30 @@ public class CheckoutPage extends BasePage {
 
     /** payment is "card", "upi" or "cod". */
     public CheckoutPage selectPayment(String payment) {
-        scrollTo("payment_" + payment, 4);
-        tap("payment_" + payment);
+        scrollTo(PAYMENT_PREFIX + payment, 4);
+        tap(PAYMENT_PREFIX + payment);
         return this;
     }
 
     public String selectedPayment() {
-        return text("selected_payment");
+        return text(SELECTED_PAYMENT);
     }
 
     public String codFee() {
-        scrollTo("checkout_cod_fee", 4);
-        return text("checkout_cod_fee");
+        scrollTo(CHECKOUT_COD_FEE, 4);
+        return text(CHECKOUT_COD_FEE);
     }
 
     public String amountToPay() {
-        scrollTo("checkout_to_pay", 4);
-        return text("checkout_to_pay");
+        scrollTo(CHECKOUT_TO_PAY, 4);
+        return text(CHECKOUT_TO_PAY);
     }
 
     /** Taps Place order. Use orderPlaced() or errorFor() afterwards to check the result. */
     public CheckoutPage tapPlaceOrder() {
         hideKeyboard();
-        scrollTo("place_order_button", 5);
-        tap("place_order_button");
+        scrollTo(PLACE_ORDER_BUTTON, 5);
+        tap(PLACE_ORDER_BUTTON);
         return this;
     }
 
@@ -70,7 +81,7 @@ public class CheckoutPage extends BasePage {
 
     /** Error under a field: field is "name", "phone", "address", "pincode" or "payment". */
     public String errorFor(String field) {
-        String errorId = field + "_error";
+        String errorId = field + ERROR_SUFFIX;
         for (int i = 0; i < 4 && !isVisible(errorId, 1); i++) {
             // The error may be above the visible area after scrolling down to Place order
             Gestures.scrollUp(driver);

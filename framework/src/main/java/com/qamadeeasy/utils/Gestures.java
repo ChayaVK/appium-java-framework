@@ -52,7 +52,7 @@ public final class Gestures {
         }
     }
 
-    /** Scrolls the screen content up by one swipe (finger moves from lower to upper part of the screen). */
+    /** Scrolls down to show what is below: one swipe with the finger moving up the screen. */
     public static void scrollDown(AppiumDriver driver) {
         Dimension size = driver.manage().window().getSize();
         int x = size.getWidth() / 2;
@@ -61,7 +61,7 @@ public final class Gestures {
         swipe(driver, from, to, Duration.ofMillis(700));
     }
 
-    /** Scrolls the screen content back down by one swipe (finger moves from upper to lower part of the screen). */
+    /** Scrolls back up to show what is above: one swipe with the finger moving down the screen. */
     public static void scrollUp(AppiumDriver driver) {
         Dimension size = driver.manage().window().getSize();
         int x = size.getWidth() / 2;

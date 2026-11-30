@@ -8,6 +8,7 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.HasOnScreenKeyboard;
 import io.appium.java_client.HidesKeyboard;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -106,7 +107,7 @@ public abstract class BasePage {
     }
 
     /**
-     * Swipes up until the element is well inside the screen, at most maxSwipes times. Works on both platforms.
+     * Scrolls down until the element is well inside the screen, at most maxSwipes swipes. Works on both platforms.
      * "Displayed" alone is not enough: an element at the very bottom edge can count as displayed
      * while a tap on it misses, so we also check its position. If the screen cannot scroll any further
      * (the element stays in the same place after a swipe), the element is as far up as it can go.
@@ -117,7 +118,7 @@ public abstract class BasePage {
         for (int i = 0; i <= maxSwipes; i++) {
             List<WebElement> found = driver.findElements(id(automationId));
             if (!found.isEmpty() && found.get(0).isDisplayed()) {
-                org.openqa.selenium.Rectangle r = found.get(0).getRect();
+                Rectangle r = found.get(0).getRect();
                 boolean wellInside = r.getY() > screenHeight * 0.12 && r.getY() + r.getHeight() < screenHeight * 0.85;
                 if (wellInside || (lastY != null && lastY == r.getY())) {
                     return found.get(0);

@@ -11,19 +11,33 @@ import java.time.Duration;
 /** Text box, switch, checkbox, dropdown and a delayed message for wait practice. */
 public class FormsPage extends BasePage {
 
+    private static final String FORM_TEXT_INPUT = "form_text_input";
+    private static final String TYPED_TEXT = "typed_text";
+    private static final String NOTIFICATIONS_SWITCH = "notifications_switch";
+    private static final String NOTIFICATIONS_STATUS = "notifications_status";
+    private static final String TERMS_CHECKBOX = "terms_checkbox";
+    private static final String TERMS_STATUS = "terms_status";
+    private static final String CITY_DROPDOWN = "city_dropdown";
+    private static final String CITY_OPTION_PREFIX = "city_option_";
+    private static final String SELECTED_CITY = "selected_city";
+    private static final String SUBMIT_FORM_BUTTON = "submit_form_button";
+    private static final String FORM_RESULT = "form_result";
+    private static final String LOAD_DATA_BUTTON = "load_data_button";
+    private static final String LOADED_MESSAGE = "loaded_message";
+
     public FormsPage typeName(String name) {
-        type("form_text_input", name);
+        type(FORM_TEXT_INPUT, name);
         return this;
     }
 
     public String typedText() {
-        return text("typed_text");
+        return text(TYPED_TEXT);
     }
 
     /** Taps the switch and waits until its state has changed (the switch animates). */
     public FormsPage toggleNotifications() {
         boolean before = isNotificationsOn();
-        tap("notifications_switch");
+        tap(NOTIFICATIONS_SWITCH);
         stateChangedFrom(before);
         return this;
     }
@@ -46,55 +60,55 @@ public class FormsPage extends BasePage {
      */
     public boolean isNotificationsOn() {
         if (ConfigReader.isAndroid()) {
-            return "true".equals(find("notifications_switch").getAttribute("checked"));
+            return "true".equals(find(NOTIFICATIONS_SWITCH).getAttribute("checked"));
         }
         return notificationsStatus().equals("Notifications are on");
     }
 
     public String notificationsStatus() {
-        return text("notifications_status");
+        return text(NOTIFICATIONS_STATUS);
     }
 
     public FormsPage toggleTerms() {
-        tap("terms_checkbox");
+        tap(TERMS_CHECKBOX);
         return this;
     }
 
     public String termsStatus() {
-        return text("terms_status");
+        return text(TERMS_STATUS);
     }
 
     public FormsPage selectCity(String city) {
-        tap("city_dropdown");
-        tap("city_option_" + city);
+        tap(CITY_DROPDOWN);
+        tap(CITY_OPTION_PREFIX + city);
         return this;
     }
 
     public String selectedCity() {
-        return text("selected_city");
+        return text(SELECTED_CITY);
     }
 
     public FormsPage submit() {
-        scrollTo("submit_form_button", 4);
-        tap("submit_form_button");
+        scrollTo(SUBMIT_FORM_BUTTON, 4);
+        tap(SUBMIT_FORM_BUTTON);
         return this;
     }
 
     public String result() {
-        scrollTo("form_result", 3);
-        return text("form_result");
+        scrollTo(FORM_RESULT, 3);
+        return text(FORM_RESULT);
     }
 
     public FormsPage tapLoadData() {
-        scrollTo("load_data_button", 5);
-        tap("load_data_button");
+        scrollTo(LOAD_DATA_BUTTON, 5);
+        tap(LOAD_DATA_BUTTON);
         return this;
     }
 
     /** Explicit wait: waits up to 10 seconds for the message that appears after about 3 seconds. */
     public String waitForLoadedMessage() {
         WebElement message = new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(id("loaded_message")));
+                .until(ExpectedConditions.visibilityOfElementLocated(id(LOADED_MESSAGE)));
         return message.getText();
     }
 }

@@ -3,30 +3,36 @@ package com.qamadeeasy.pages;
 /** Shown after an order is placed. */
 public class OrderSuccessPage extends BasePage {
 
+    private static final String ORDER_SUCCESS_MESSAGE = "order_success_message";
+    private static final String ORDER_ID = "order_id";
+    private static final String ORDER_TOTAL = "order_total";
+    private static final String ORDER_CUSTOMER = "order_customer";
+    private static final String CONTINUE_SHOPPING_BUTTON = "continue_shopping_button";
+
     public boolean isOpen() {
-        return isVisible("order_success_message", 15);
+        return isVisible(ORDER_SUCCESS_MESSAGE, 15);
     }
 
     public String message() {
-        return text("order_success_message");
+        return text(ORDER_SUCCESS_MESSAGE);
     }
 
     /** For example "Order ID: QME1001". */
     public String orderIdText() {
-        return text("order_id");
+        return text(ORDER_ID);
     }
 
     /** For example "Amount: ₹248". */
     public String amountText() {
-        return text("order_total");
+        return text(ORDER_TOTAL);
     }
 
     public String customerText() {
-        return text("order_customer");
+        return text(ORDER_CUSTOMER);
     }
 
     public ProductsPage continueShopping() {
-        tap("continue_shopping_button");
+        tap(CONTINUE_SHOPPING_BUTTON);
         return new ProductsPage();
     }
 }
