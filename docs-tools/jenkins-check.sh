@@ -2,6 +2,8 @@
 # Docs only: runs the repository's Jenkinsfile in a throwaway Jenkins on the GitHub runner, against the emulator.
 set -x
 REPO=$(cd .. && pwd)
+# Jenkins checks out the branch main from this folder; the CI checkout is a detached commit, so name it
+git -C "$REPO" checkout -B main
 JH=$HOME/jenkins_home; mkdir -p $JH/init.groovy.d
 adb shell settings put global hide_error_dialogs 1
 sudo mkdir -p /opt/qamadeeasy/apps && sudo cp apps/QAMadeEasyShop.apk /opt/qamadeeasy/apps/ && sudo chmod -R a+r /opt/qamadeeasy
