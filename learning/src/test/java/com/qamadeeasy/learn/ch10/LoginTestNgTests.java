@@ -44,7 +44,7 @@ public class LoginTestNgTests extends LearnBase {
     @Test(groups = {"regression"}, description = "Soft assertions check everything, then report all failures together")
     public void productDetailsWithSoftAssert() {
         login();
-        el("product_name_2").click();
+        scrollTo("product_name_2", 6).click();   // Smart Watch is lower in the list (sorted A to Z)
         SoftAssert soft = new SoftAssert();
         soft.assertEquals(el("details_name").getText(), "Smart Watch", "name");
         soft.assertEquals(el("details_price").getText(), "₹3,999", "price");

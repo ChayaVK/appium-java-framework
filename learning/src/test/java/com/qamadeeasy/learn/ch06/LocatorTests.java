@@ -2,9 +2,9 @@ package com.qamadeeasy.learn.ch06;
 
 import com.qamadeeasy.learn.LearnBase;
 import io.appium.java_client.AppiumBy;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -23,8 +23,16 @@ public class LocatorTests extends LearnBase {
     @Test
     public void byId() {
         el("login_title");
-        // Android: resource-id   iOS: name (the same as the accessibility id)
-        WebElement button = driver.findElement(AppiumBy.id("login_button"));
+        WebElement button;
+        if (android) {
+            // Android: resource-id. In this React Native app it is just "login_button" (no "package:id/" part),
+            // so UiAutomator's resourceId() finds it; AppiumBy.id("login_button") would look for
+            // "com.qamadeeasy.shop:id/login_button" and fail.
+            button = driver.findElement(AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"login_button\")"));
+        } else {
+            // iOS: id matches name, the same value as the accessibility id
+            button = driver.findElement(AppiumBy.id("login_button"));
+        }
         System.out.println("id               -> found, enabled=" + button.isEnabled());
         Assert.assertTrue(button.isEnabled());
     }
@@ -72,10 +80,9 @@ public class LocatorTests extends LearnBase {
 
     @Test
     public void iosClassChain() {
+        el("login_title");
         if (android) {
-            WebElement button = driver.findElement(AppiumBy.androidUIAutomator("new UiSelector().description(\"login_button\")"));
-            System.out.println("androidUIAutomator description -> found, enabled=" + button.isEnabled());
-            return;
+            throw new SkipException("iOS only: class chains are an XCUITest locator");
         }
         WebElement button = driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`name == 'login_button'`]"));
         System.out.println("iOSClassChain    -> found, enabled=" + button.isEnabled());

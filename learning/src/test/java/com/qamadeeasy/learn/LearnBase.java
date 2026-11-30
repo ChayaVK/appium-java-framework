@@ -23,6 +23,7 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 import java.io.File;
+import java.lang.reflect.Method;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
@@ -66,9 +67,10 @@ public abstract class LearnBase {
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    /** Before every test: close and reopen the app, so each test starts on the login screen. */
+    /** Before every test: print its name, then close and reopen the app, so each test starts on the login screen. */
     @BeforeMethod
-    public void restartApp() {
+    public void restartApp(Method test) {
+        System.out.println("--- " + test.getName());
         ((InteractsWithApps) driver).terminateApp("com.qamadeeasy.shop");
         ((InteractsWithApps) driver).activateApp("com.qamadeeasy.shop");
     }
