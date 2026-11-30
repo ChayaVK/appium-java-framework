@@ -1,5 +1,5 @@
 // Jenkins pipeline for the QAMadeEasy Appium framework.
-// The Jenkins agent must have: JDK 17, Maven, Node.js 22, Appium 3 with the drivers installed,
+// The Jenkins agent must have: JDK 17 or newer, Maven, Node.js 22, Appium 3 with the drivers installed,
 // and a running Android emulator (or an iPhone simulator on a Mac agent).
 pipeline {
     agent any
