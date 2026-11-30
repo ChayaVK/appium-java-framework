@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Every learning test on an Android emulator. Run with: mvn test -Dsuite=android.xml -->
+<suite name="Appium learning tests (android)" verbose="1">
+    <parameter name="platform" value="android"/>
+    <test name="Learning tests">
+        <classes>
+            <class name="com.qamadeeasy.learn.ch05.FirstAndroidTest"/>
+            <class name="com.qamadeeasy.learn.ch06.LocatorTests"/>
+            <class name="com.qamadeeasy.learn.ch07.ActionsAndWaitsTests"/>
+            <class name="com.qamadeeasy.learn.ch08.GestureTests"/>
+            <class name="com.qamadeeasy.learn.ch09.AlertsWebViewDeviceTests"/>
+            <class name="com.qamadeeasy.learn.ch10.LoginTestNgTests"/>
+        </classes>
+    </test>
+</suite>

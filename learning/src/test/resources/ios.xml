@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Every learning test on an iPhone simulator. Run with: mvn test -Dsuite=ios.xml -->
+<suite name="Appium learning tests (ios)" verbose="1">
+    <parameter name="platform" value="ios"/>
+    <test name="Learning tests">
+        <classes>
+            <class name="com.qamadeeasy.learn.ch05.FirstIosTest"/>
+            <class name="com.qamadeeasy.learn.ch06.LocatorTests"/>
+            <class name="com.qamadeeasy.learn.ch07.ActionsAndWaitsTests"/>
+            <class name="com.qamadeeasy.learn.ch08.GestureTests"/>
+            <class name="com.qamadeeasy.learn.ch09.AlertsWebViewDeviceTests"/>
+            <class name="com.qamadeeasy.learn.ch10.LoginTestNgTests"/>
+        </classes>
+    </test>
+</suite>

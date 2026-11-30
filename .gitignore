@@ -14,3 +14,9 @@ framework/apps/*.zip
 *.iml
 .vscode/
 .DS_Store
+learning/target/
+learning/apps/*.apk
+learning/apps/*.app
+learning/apps/*.zip
+learning/screenshots/
+learning/appium.log

@@ -85,6 +85,8 @@ public class ScreenTourTest extends BaseTest {
         alerts.acceptAlert();
         restartApp();
         WebViewPage web = new LoginPage().loginAs("qauser", "Pass@123").openMenu().openWebView();
+        web.nativeLabel();
+        try { Thread.sleep(5000); } catch (InterruptedException ignored) { }
         shot("19_webview");
         try {
             web.switchToWebView();
