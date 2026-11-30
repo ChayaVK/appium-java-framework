@@ -13,7 +13,7 @@ on:
       suite:
         description: 'TestNG suite file'
         type: choice
-        options: [regression.xml, smoke.xml]
+        options: [regression.xml, smoke.xml, parallel.xml]
         default: regression.xml
       debug:
         description: 'Print page source, device log and Appium log when tests fail'
@@ -67,7 +67,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -read-only
           working-directory: framework
           script: ./ci/run-android-tests.sh ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
       - name: Upload report, screenshots and logs
