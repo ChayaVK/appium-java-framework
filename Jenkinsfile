@@ -7,7 +7,8 @@ pipeline {
     parameters {
         choice(name: 'PLATFORM', choices: ['android', 'ios'], description: 'Which platform to test')
         choice(name: 'SUITE', choices: ['regression.xml', 'smoke.xml'], description: 'TestNG suite to run')
-        string(name: 'APP_SOURCE', defaultValue: '/opt/qamadeeasy/apps', description: 'Folder on the agent that holds QAMadeEasyShop.apk and/or QAMadeEasyShop.app')
+        string(name: 'APP_SOURCE', defaultValue: '/opt/qamadeeasy/apps',
+               description: 'Folder on the agent that holds QAMadeEasyShop.apk and/or QAMadeEasyShop.app')
     }
 
     options {
@@ -45,7 +46,8 @@ pipeline {
     post {
         always {
             junit allowEmptyResults: true, testResults: 'framework/target/surefire-reports/*.xml'
-            archiveArtifacts allowEmptyArchive: true, artifacts: 'framework/reports/**, framework/screenshots/**, framework/logs/**, framework/appium.log'
+            archiveArtifacts allowEmptyArchive: true,
+                artifacts: 'framework/reports/**, framework/screenshots/**, framework/logs/**, framework/appium.log'
             sh 'pkill -f "appium" || true'
         }
     }
