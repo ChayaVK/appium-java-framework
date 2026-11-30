@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full regression: every test class. Run with: mvn test (this is the default suite) -->
+<suite name="QAMadeEasy Regression" verbose="1">
+    <listeners>
+        <listener class-name="com.qamadeeasy.listeners.TestListener"/>
+        <listener class-name="com.qamadeeasy.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Regression">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.qamadeeasy.tests.LoginTests"/>
+            <class name="com.qamadeeasy.tests.ProductTests"/>
+            <class name="com.qamadeeasy.tests.CartTests"/>
+            <class name="com.qamadeeasy.tests.CheckoutTests"/>
+            <class name="com.qamadeeasy.tests.FormsTests"/>
+            <class name="com.qamadeeasy.tests.GestureTests"/>
+            <class name="com.qamadeeasy.tests.ScrollTests"/>
+            <class name="com.qamadeeasy.tests.AlertTests"/>
+            <class name="com.qamadeeasy.tests.WebViewTests"/>
+            <class name="com.qamadeeasy.tests.NavigationTests"/>
+            <class name="com.qamadeeasy.tests.DeviceTests"/>
+        </classes>
+    </test>
+</suite>

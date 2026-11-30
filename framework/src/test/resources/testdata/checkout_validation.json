@@ -1,0 +1,7 @@
+[
+  { "case": "missing name", "name": "", "phone": "9876543210", "address": "12 MG Road, Bengaluru", "pincode": "560001", "payment": "card", "errorField": "name", "expectedError": "Full name is required" },
+  { "case": "short phone", "name": "Asha Rao", "phone": "98765", "address": "12 MG Road, Bengaluru", "pincode": "560001", "payment": "card", "errorField": "phone", "expectedError": "Enter a valid 10-digit mobile number" },
+  { "case": "short address", "name": "Asha Rao", "phone": "9876543210", "address": "MG Road", "pincode": "560001", "payment": "card", "errorField": "address", "expectedError": "Address must be at least 10 characters" },
+  { "case": "invalid pincode", "name": "Asha Rao", "phone": "9876543210", "address": "12 MG Road, Bengaluru", "pincode": "012345", "payment": "card", "errorField": "pincode", "expectedError": "Enter a valid 6-digit pincode" },
+  { "case": "no payment method", "name": "Asha Rao", "phone": "9876543210", "address": "12 MG Road, Bengaluru", "pincode": "560001", "payment": "", "errorField": "payment", "expectedError": "Select a payment method" }
+]

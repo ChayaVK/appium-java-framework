@@ -1,0 +1,16 @@
+# Build output
+framework/target/
+# Test results (created on every run)
+framework/reports/
+framework/screenshots/
+framework/logs/
+framework/appium.log
+# The practice app files are downloaded, not committed
+framework/apps/*.apk
+framework/apps/*.app
+framework/apps/*.zip
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store

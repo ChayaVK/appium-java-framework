@@ -1,0 +1,27 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Parallel run on two Android emulators at the same time.
+  Start both emulators first (adb devices must list emulator-5554 and emulator-5556), then run:
+    mvn test -Dsuite=parallel.xml
+  Each <test> block is one device. It needs its own udid and its own systemPort.
+-->
+<suite name="QAMadeEasy Parallel" parallel="tests" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.qamadeeasy.listeners.TestListener"/>
+        <listener class-name="com.qamadeeasy.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Device 1 - emulator-5554">
+        <parameter name="platform" value="android"/>
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="systemPort" value="8200"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.qamadeeasy.tests"/></packages>
+    </test>
+    <test name="Device 2 - emulator-5556">
+        <parameter name="platform" value="android"/>
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="systemPort" value="8201"/>
+        <groups><run><include name="smoke"/></run></groups>
+        <packages><package name="com.qamadeeasy.tests"/></packages>
+    </test>
+</suite>
