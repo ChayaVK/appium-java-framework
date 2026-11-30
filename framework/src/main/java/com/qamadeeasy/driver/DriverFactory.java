@@ -65,6 +65,9 @@ public final class DriverFactory {
                 // The first iOS run builds WebDriverAgent on the simulator, which can take a few minutes
                 .setWdaLaunchTimeout(Duration.ofMinutes(5))
                 .setNewCommandTimeout(Duration.ofSeconds(120));
+        // Give Appium more time and more tries to connect to web views (used by WebViewTests)
+        options.amend("appium:webviewConnectTimeout", 20000);
+        options.amend("appium:webviewConnectRetries", 20);
         String version = ConfigReader.get("ios.platformVersion");
         if (!version.isEmpty()) {
             options.setPlatformVersion(version);

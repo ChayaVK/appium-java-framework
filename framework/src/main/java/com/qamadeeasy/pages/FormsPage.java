@@ -1,14 +1,12 @@
 package com.qamadeeasy.pages;
 
 import com.qamadeeasy.config.ConfigReader;
-import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.List;
 
 /** Text box, switch, checkbox, dropdown and a delayed message for wait practice. */
 public class FormsPage extends BasePage {
@@ -40,20 +38,17 @@ public class FormsPage extends BasePage {
     }
 
     /**
-     * Reads the switch state from the element itself.
-     * Android reports it in the "checked" attribute ("true"/"false");
-     * iOS reports it in the "value" attribute ("1"/"0").
+     * Reads the switch state.
+     * Android: from the element itself, in the "checked" attribute ("true"/"false").
+     * iOS: a native switch reports "1"/"0" in its "value" attribute, but in this React Native app
+     * that value is not refreshed after a tap (it stays "0"). So on iOS we check the status text
+     * the app shows under the switch, which is what the user sees anyway.
      */
     public boolean isNotificationsOn() {
-        WebElement toggle = find("notifications_switch");
         if (ConfigReader.isAndroid()) {
-            return "true".equals(toggle.getAttribute("checked"));
+            return "true".equals(find("notifications_switch").getAttribute("checked"));
         }
-        // In a React Native app the ID can sit on a wrapper around the iOS switch,
-        // so read the value from the XCUIElementTypeSwitch inside it when there is one.
-        List<WebElement> inner = toggle.findElements(AppiumBy.className("XCUIElementTypeSwitch"));
-        WebElement sw = inner.isEmpty() ? toggle : inner.get(0);
-        return "1".equals(sw.getAttribute("value"));
+        return notificationsStatus().equals("Notifications are on");
     }
 
     public String notificationsStatus() {
