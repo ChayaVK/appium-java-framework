@@ -24,7 +24,7 @@ pipeline {
         stage('Get the practice app') {
             steps {
                 // The app files are not in Git, so copy them from a folder on the agent into framework/apps
-                sh 'cp -R "$APP_SOURCE"/QAMadeEasyShop.* framework/apps/ && ls -la framework/apps'
+                sh "cp -R '${params.APP_SOURCE}'/QAMadeEasyShop.* framework/apps/ && ls -la framework/apps"
             }
         }
         stage('Run tests') {
@@ -32,11 +32,11 @@ pipeline {
                 dir('framework') {
                     // Appium is started in the same step as the tests: Jenkins stops background
                     // processes when the step that started them ends.
-                    sh '''
+                    sh """
                         appium --log appium.log --allow-insecure uiautomator2:chromedriver_autodownload > /dev/null 2>&1 &
                         sleep 8
-                        mvn -B test -Dplatform=$PLATFORM -Dsuite=$SUITE
-                    '''
+                        mvn -B test -Dplatform=${params.PLATFORM} -Dsuite=${params.SUITE}
+                    """
                 }
             }
         }
