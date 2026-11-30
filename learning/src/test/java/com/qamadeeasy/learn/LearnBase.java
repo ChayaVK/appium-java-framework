@@ -39,7 +39,7 @@ public abstract class LearnBase {
     protected WebDriverWait wait;
     protected boolean android;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)   // alwaysRun: also when a suite runs only some groups (Chapter 10)
     @Parameters("platform")
     public void startSession(@Optional("android") String platform) throws MalformedURLException {
         android = !"ios".equalsIgnoreCase(platform);
@@ -68,14 +68,14 @@ public abstract class LearnBase {
     }
 
     /** Before every test: print its name, then close and reopen the app, so each test starts on the login screen. */
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void restartApp(Method test) {
         System.out.println("--- " + test.getName());
         ((InteractsWithApps) driver).terminateApp("com.qamadeeasy.shop");
         ((InteractsWithApps) driver).activateApp("com.qamadeeasy.shop");
     }
 
-    @AfterClass
+    @AfterClass(alwaysRun = true)
     public void endSession() {
         if (driver != null) {
             driver.quit();

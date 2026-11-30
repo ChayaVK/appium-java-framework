@@ -101,7 +101,7 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
       - name: Build WebDriverAgent
-        run: appium driver run xcuitest build-wda --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
+        run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
       - name: Add the tour test
         run: |
           mkdir -p src/test/java/com/qamadeeasy/tour tour

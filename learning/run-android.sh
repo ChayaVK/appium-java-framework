@@ -11,3 +11,5 @@ sleep 8
 # Chapter 5's first test on its own, then every learning test
 mvn -B test -Dtest=FirstAndroidTest
 mvn -B test -Dsuite=android.xml
+# Chapter 10's smoke suite (only the smoke group)
+mvn -B test -Dsuite=smoke.xml

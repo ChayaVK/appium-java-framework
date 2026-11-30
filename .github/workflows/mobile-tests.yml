@@ -120,7 +120,7 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
       - name: Build WebDriverAgent once (saves time when the session starts)
-        run: appium driver run xcuitest build-wda --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
+        run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
       - name: Compile the tests
         run: mvn -B -q test-compile
       - name: Run the tests
