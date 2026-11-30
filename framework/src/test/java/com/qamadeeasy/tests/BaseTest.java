@@ -7,7 +7,9 @@ import com.qamadeeasy.pages.LoginPage;
 import com.qamadeeasy.pages.ProductsPage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.InteractsWithApps;
+import io.appium.java_client.remote.SupportsContextSwitching;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.SkipException;
 import org.testng.annotations.AfterClass;
@@ -15,6 +17,8 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+
+import java.util.List;
 
 /**
  * Every test class extends this class.
@@ -48,7 +52,7 @@ public abstract class BaseTest {
     public void restartApp() {
         AppiumDriver driver = DriverManager.getDriver();
         // Close any web view context left by an earlier test, then restart the app
-        if (driver instanceof io.appium.java_client.remote.SupportsContextSwitching ctx
+        if (driver instanceof SupportsContextSwitching ctx
                 && !"NATIVE_APP".equals(ctx.getContext())) {
             ctx.context("NATIVE_APP");
         }
@@ -69,11 +73,11 @@ public abstract class BaseTest {
         }
         AppiumDriver driver = DriverManager.getDriver();
         for (int i = 0; i < 3; i++) {
-            java.util.List<org.openqa.selenium.WebElement> wait = driver.findElements(By.id("android:id/aerr_wait"));
-            if (wait.isEmpty()) {
+            List<WebElement> waitButtons = driver.findElements(By.id("android:id/aerr_wait"));
+            if (waitButtons.isEmpty()) {
                 return;
             }
-            wait.get(0).click();
+            waitButtons.get(0).click();
         }
     }
 

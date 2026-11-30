@@ -14,6 +14,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Creates an AndroidDriver or an IOSDriver, depending on the "platform" setting.
@@ -70,7 +71,7 @@ public final class DriverFactory {
         options.amend("appium:webviewConnectRetries", 20);
         // On newer iOS versions the web page can be listed under a WebKit process name instead of
         // the app's bundle ID; "*" tells Appium to look at every app's web pages (fine on a test device).
-        options.amend("appium:additionalWebviewBundleIds", java.util.List.of("*"));
+        options.amend("appium:additionalWebviewBundleIds", List.of("*"));
         String version = ConfigReader.get("ios.platformVersion");
         if (!version.isEmpty()) {
             options.setPlatformVersion(version);

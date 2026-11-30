@@ -10,6 +10,9 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 /**
  * Listens to every test: writes the result to the HTML report and the log,
  * and attaches a screenshot when a test fails.
@@ -52,9 +55,9 @@ public class TestListener implements ITestListener {
     private void savePageSource(String testName) {
         try {
             String source = DriverManager.getDriver().getPageSource();
-            java.nio.file.Path folder = java.nio.file.Path.of("screenshots");
-            java.nio.file.Files.createDirectories(folder);
-            java.nio.file.Files.writeString(folder.resolve(testName + "_page_source.xml"), source);
+            Path folder = Path.of("screenshots");
+            Files.createDirectories(folder);
+            Files.writeString(folder.resolve(testName + "_page_source.xml"), source);
             if (Boolean.getBoolean("print.pagesource")) {
                 LOG.error("Page source at failure:\n{}", source.length() > 60000 ? source.substring(0, 60000) : source);
             }
