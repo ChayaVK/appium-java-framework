@@ -3,6 +3,9 @@ package com.qamadeeasy.pages;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import java.util.Set;
 
@@ -27,7 +30,8 @@ public class WebViewPage extends BasePage {
 
     /** Waits until the web view is ready, then switches into it. */
     public WebViewPage switchToWebView() {
-        String webContext = wait.until(d -> contexts().getContextHandles().stream()
+        // The web view context can take a few seconds to appear, especially on iOS, so allow up to 30 seconds
+        String webContext = new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> contexts().getContextHandles().stream()
                 .filter(c -> c.startsWith("WEBVIEW"))
                 .findFirst()
                 .orElse(null));

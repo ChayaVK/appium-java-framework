@@ -56,7 +56,7 @@ public class TestListener implements ITestListener {
             java.nio.file.Files.createDirectories(folder);
             java.nio.file.Files.writeString(folder.resolve(testName + "_page_source.xml"), source);
             if (Boolean.getBoolean("print.pagesource")) {
-                LOG.error("Page source at failure:\n{}", source.length() > 6000 ? source.substring(0, 6000) : source);
+                LOG.error("Page source at failure:\n{}", source.length() > 60000 ? source.substring(0, 60000) : source);
             }
         } catch (Exception e) {
             LOG.warn("Could not save the page source: {}", e.getMessage());

@@ -105,12 +105,20 @@ public abstract class BasePage {
         }
     }
 
-    /** Swipes up until the element is on screen, at most maxSwipes times. Works on both platforms. */
+    /**
+     * Swipes up until the element is well inside the screen, at most maxSwipes times. Works on both platforms.
+     * "Displayed" alone is not enough: an element at the very bottom edge can count as displayed
+     * while a tap on it misses, so we also check its position.
+     */
     protected WebElement scrollTo(String automationId, int maxSwipes) {
+        int screenHeight = driver.manage().window().getSize().getHeight();
         for (int i = 0; i <= maxSwipes; i++) {
             List<WebElement> found = driver.findElements(id(automationId));
             if (!found.isEmpty() && found.get(0).isDisplayed()) {
-                return found.get(0);
+                org.openqa.selenium.Rectangle r = found.get(0).getRect();
+                if (r.getY() > screenHeight * 0.12 && r.getY() + r.getHeight() < screenHeight * 0.85) {
+                    return found.get(0);
+                }
             }
             Gestures.scrollDown(driver);
         }
