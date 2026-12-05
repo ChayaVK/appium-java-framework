@@ -134,6 +134,9 @@ public class SessionOptionsTests {
             this.driver = driver;
         } else {
             XCUITestOptions options = new XCUITestOptions().withBrowserName("Safari").setWdaLaunchTimeout(Duration.ofMinutes(5));
+            // give Safari's web inspector more time to list the page on a slow CI Mac
+            options.amend("appium:webviewConnectTimeout", 30000);
+            options.amend("appium:webviewConnectRetries", 20);
             if (!InterviewBase.udid().isEmpty()) options.setUdid(InterviewBase.udid());
             driver = new IOSDriver(InterviewBase.serverUrl(), options);
             driver.get("https://example.com");

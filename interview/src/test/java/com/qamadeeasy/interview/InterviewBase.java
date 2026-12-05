@@ -75,7 +75,8 @@ public abstract class InterviewBase {
         XCUITestOptions options = new XCUITestOptions()
                 .setDeviceName("iPhone 16")
                 .setApp(iosApp())
-                .setWdaLaunchTimeout(Duration.ofMinutes(5));
+                .setWdaLaunchTimeout(Duration.ofMinutes(5))
+                .setNewCommandTimeout(Duration.ofSeconds(300));   // image matching on a CI Mac can be slow
         options.amend("appium:additionalWebviewBundleIds", List.of("*"));
         if (!udid().isEmpty()) {
             options.setUdid(udid());
