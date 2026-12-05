@@ -119,6 +119,13 @@ public class MobileBasicsTests extends InterviewBase {
         }
     }
 
+    /** Episode 43: the page factory page object logs in on both platforms. */
+    @Test
+    public void ep43_pageFactoryLogin() {
+        new PageFactoryLoginPage(driver, this::closeKeyboard).login("qauser", "Pass@123");
+        System.out.println("Page factory login: " + el("product_count").getText());
+    }
+
     /** Episode 13: push a test photo onto the device instead of using the camera. */
     @Test
     public void ep13_pushATestPhoto() throws Exception {
