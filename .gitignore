@@ -21,3 +21,10 @@ learning/apps/*.app
 learning/apps/*.zip
 learning/screenshots/
 learning/appium.log
+# The interview series project (Appium Java Interview Series)
+interview/target/
+interview/apps/*.apk
+interview/apps/*.app
+interview/apps/*.zip
+interview/output/
+interview/appium.log

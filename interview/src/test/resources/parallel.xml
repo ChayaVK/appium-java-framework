@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Episode 42: two emulators at the same time (emulator-5554 and emulator-5556). Run with: mvn test -Dsuite=parallel.xml -->
+<suite name="Mobile" parallel="tests" thread-count="2">
+    <test name="Pixel">
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="systemPort" value="8200"/>
+        <classes><class name="com.qamadeeasy.interview.ParallelTests"/></classes>
+    </test>
+    <test name="Galaxy">
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="systemPort" value="8201"/>
+        <classes><class name="com.qamadeeasy.interview.ParallelTests"/></classes>
+    </test>
+</suite>

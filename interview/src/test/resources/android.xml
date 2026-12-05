@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- The Appium Java Interview Series code on an Android emulator. Run with: mvn test -Dsuite=android.xml -->
+<suite name="Interview Series code (android)" verbose="1">
+    <parameter name="platform" value="android"/>
+    <test name="Interview Series">
+        <classes>
+            <class name="com.qamadeeasy.interview.SessionOptionsTests"/>
+            <class name="com.qamadeeasy.interview.MobileBasicsTests"/>
+            <class name="com.qamadeeasy.interview.AppiumBasicsTests"/>
+            <class name="com.qamadeeasy.interview.AppiumAdvancedTests"/>
+        </classes>
+    </test>
+</suite>

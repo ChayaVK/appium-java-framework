@@ -1,0 +1,14 @@
+# Episode 47: the login flow written as a Maestro test
+appId: com.qamadeeasy.shop
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "username_input"
+- inputText: "qauser"
+- tapOn:
+    id: "password_input"
+- inputText: "Pass@123"
+- hideKeyboard
+- tapOn: "Login"
+- assertVisible: "Showing .* products"
