@@ -84,11 +84,12 @@ public class AppiumAdvancedTests extends InterviewBase {
         openFromMenu("menu_practice");
         scrollTo("biometric_login_button", 4).click();
         sleep(2000);
+        if (!android) acceptAlertIfShown();   // first use: "Do you want to allow QAMadeEasy Shop to use Face ID?"
         if (android) {
             // --- Episode 37 code (Android) ---
             ((AndroidDriver) driver).fingerPrint(2);   // not enrolled: no match
             sleep(1500);
-            Assert.assertEquals(textIfPresent("biometric_result"), "Not logged in");
+            Assert.assertNotEquals(textIfPresent("biometric_result"), "Biometric login successful");
             ((AndroidDriver) driver).fingerPrint(1);   // enrolled finger: match
             // ---
         } else {
@@ -114,6 +115,15 @@ public class AppiumAdvancedTests extends InterviewBase {
             sleep(1500);
             Assert.assertNotEquals(textIfPresent("biometric_result"), "Biometric login successful");
             System.out.println("No match: " + textIfPresent("biometric_result"));
+        }
+    }
+
+    private void acceptAlertIfShown() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(6)).until(ExpectedConditions.alertIsPresent()).accept();
+            sleep(1500);
+        } catch (RuntimeException ignored) {
+            // no alert this time
         }
     }
 

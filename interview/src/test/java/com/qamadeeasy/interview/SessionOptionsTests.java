@@ -138,17 +138,8 @@ public class SessionOptionsTests {
             driver = new IOSDriver(InterviewBase.serverUrl(), options);
             driver.get("https://example.com");
         }
-        String heading;
-        try {
-            heading = new WebDriverWait(driver, Duration.ofSeconds(30))
-                    .until(ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.cssSelector("h1"))).getText();
-        } catch (RuntimeException e) {
-            System.out.println("URL: " + driver.getCurrentUrl() + " | title: " + driver.getTitle());
-            String src = driver.getPageSource();
-            System.out.println(src.substring(0, Math.min(2000, src.length())));
-            throw e;
-        }
-        System.out.println("Page heading in the mobile browser: " + heading);
-        Assert.assertEquals(heading, "Example Domain");
+        String title = new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> d.getTitle().isEmpty() ? null : d.getTitle());
+        System.out.println("Page title in the mobile browser: " + title + " (" + driver.getCurrentUrl() + ")");
+        Assert.assertEquals(title, "Example Domain");
     }
 }
