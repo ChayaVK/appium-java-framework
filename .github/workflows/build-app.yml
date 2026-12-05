@@ -16,6 +16,8 @@ env:
   RN_VERSION: '0.76.9'
   RN_CLI: '@react-native-community/cli@15.1.3'
   WEBVIEW_VERSION: '~13.12.0'
+  DATEPICKER_VERSION: '8.2.0'
+  BIOMETRICS_VERSION: '3.0.1'
 
 jobs:
   android:
@@ -37,7 +39,20 @@ jobs:
           cp -r app/src rnapp/src
           cd rnapp
           npm install
-          npm install react-native-webview@$WEBVIEW_VERSION
+          npm install react-native-webview@$WEBVIEW_VERSION @react-native-community/datetimepicker@$DATEPICKER_VERSION react-native-biometrics@$BIOMETRICS_VERSION
+          # Deep link qmeshop://product/<id> and the biometric permission (Interview practice screen)
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          link = ('<intent-filter><action android:name="android.intent.action.VIEW" />'
+                  '<category android:name="android.intent.category.DEFAULT" />'
+                  '<category android:name="android.intent.category.BROWSABLE" />'
+                  '<data android:scheme="qmeshop" /></intent-filter>')
+          s = s.replace('</activity>', link + '</activity>', 1)
+          s = s.replace('<application', '<uses-permission android:name="android.permission.USE_BIOMETRIC" />\n    <application', 1)
+          open(p, 'w').write(s)
+          PY
+          grep -c qmeshop android/app/src/main/AndroidManifest.xml
           sed -i 's#<string name="app_name">.*</string>#<string name="app_name">QAMadeEasy Shop</string>#' android/app/src/main/res/values/strings.xml
       - name: Build the release APK
         working-directory: rnapp/android
@@ -64,9 +79,16 @@ jobs:
           cp -r app/src rnapp/src
           cd rnapp
           npm install
-          npm install react-native-webview@$WEBVIEW_VERSION
+          npm install react-native-webview@$WEBVIEW_VERSION @react-native-community/datetimepicker@$DATEPICKER_VERSION react-native-biometrics@$BIOMETRICS_VERSION
           sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = .*;/PRODUCT_BUNDLE_IDENTIFIER = com.qamadeeasy.shop;/' ios/QAMadeEasyShop.xcodeproj/project.pbxproj
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'QAMadeEasy Shop'" ios/QAMadeEasyShop/Info.plist
+          # Face ID text and the deep link scheme qmeshop:// (Interview practice screen)
+          /usr/libexec/PlistBuddy -c "Add :NSFaceIDUsageDescription string 'Log in to QAMadeEasy Shop with Face ID'" ios/QAMadeEasyShop/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" ios/QAMadeEasyShop/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" ios/QAMadeEasyShop/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string com.qamadeeasy.shop" ios/QAMadeEasyShop/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" ios/QAMadeEasyShop/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string qmeshop" ios/QAMadeEasyShop/Info.plist
           cd ios && pod install
       - name: Build the app for the iOS Simulator
         working-directory: rnapp/ios

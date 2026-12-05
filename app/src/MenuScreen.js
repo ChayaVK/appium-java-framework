@@ -9,6 +9,7 @@ const ITEMS = [
   { id: 'menu_long_list', label: 'Long list', go: 'longlist' },
   { id: 'menu_alerts', label: 'Alerts', go: 'alerts' },
   { id: 'menu_webview', label: 'Web view', go: 'webview' },
+  { id: 'menu_practice', label: 'Interview practice', go: 'practice' },
   { id: 'menu_about', label: 'About', go: 'about' },
 ];
 
