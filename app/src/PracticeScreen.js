@@ -39,6 +39,8 @@ export default function PracticeScreen({ onBack }) {
   const [date, setDate] = useState(null);
   const [showPicker, setShowPicker] = useState(false);
   const [pending, setPending] = useState(new Date());
+  // iOS wheels: keep the value the picker opened with, so a re-render never moves the wheels back
+  const [pickerStart, setPickerStart] = useState(new Date());
 
   function onDateChange(event, picked) {
     if (Platform.OS === 'android') {
@@ -87,10 +89,10 @@ export default function PracticeScreen({ onBack }) {
         <Text {...tid('practice_cart_count')} style={[s.p, { marginTop: 8 }]}>{'Cart: ' + cartCount}</Text>
 
         <Text style={[s.h2, { marginTop: 24 }]}>Date picker</Text>
-        <Button id="pick_date_button" label="Pick a date" kind="secondary" onPress={() => { setPending(date || new Date()); setShowPicker(true); }} />
+        <Button id="pick_date_button" label="Pick a date" kind="secondary" onPress={() => { const d = date || new Date(); setPending(d); setPickerStart(d); setShowPicker(true); }} />
         {showPicker && Platform.OS === 'ios' ? (
           <View {...tid('ios_date_picker')}>
-            <DateTimePicker value={pending} mode="date" display="spinner" onChange={onDateChange} themeVariant="light" />
+            <DateTimePicker value={pickerStart} mode="date" display="spinner" onChange={onDateChange} themeVariant="light" />
             <Button id="date_done_button" label="Done" onPress={() => { setDate(pending); setShowPicker(false); }} />
           </View>
         ) : null}
