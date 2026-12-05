@@ -36,6 +36,7 @@ public class AppiumBasicsTests extends InterviewBase {
     /** Episode 27: accessibility id first; native locators when there is no ID. */
     @Test
     public void ep27_locators() {
+        el("login_title");   // wait until the login screen has loaded
         // --- Episode 27 code ---
         WebElement login = driver.findElement(AppiumBy.accessibilityId("login_button"));
         // ---
