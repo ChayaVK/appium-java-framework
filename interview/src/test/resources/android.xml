@@ -4,6 +4,7 @@
     <parameter name="platform" value="android"/>
     <test name="Interview Series">
         <classes>
+            <class name="com.qamadeeasy.interview.SeleniumComparisonTest"/>
             <class name="com.qamadeeasy.interview.SessionOptionsTests"/>
             <class name="com.qamadeeasy.interview.MobileBasicsTests"/>
             <class name="com.qamadeeasy.interview.AppiumBasicsTests"/>

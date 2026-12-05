@@ -44,6 +44,12 @@
             <artifactId>java-client</artifactId>
             <version>10.0.0</version>
         </dependency>
+        <!-- Selenium's ChromeDriver, for the Selenium vs Appium comparison (Episode 23) -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-chrome-driver</artifactId>
+            <version>4.52.0</version>
+        </dependency>
         <!-- TestNG: @Test, assertions, data providers and suite files -->
         <dependency>
             <groupId>org.testng</groupId>
