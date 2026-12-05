@@ -50,6 +50,7 @@ export default function App() {
   useEffect(() => {
     const handle = url => {
       if (!url) return;
+      console.log('Deep link received: ' + url);
       if (userRef.current) openLink(url);
       else pendingLink.current = url;
     };

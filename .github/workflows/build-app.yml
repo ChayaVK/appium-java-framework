@@ -89,6 +89,18 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string com.qamadeeasy.shop" ios/QAMadeEasyShop/Info.plist
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" ios/QAMadeEasyShop/Info.plist
           /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string qmeshop" ios/QAMadeEasyShop/Info.plist
+          # Pass deep links on to React Native's Linking module
+          python3 - <<'PY'
+          p = 'ios/QAMadeEasyShop/AppDelegate.mm'
+          s = open(p).read()
+          s = s.replace('#import "AppDelegate.h"', '#import "AppDelegate.h"\n#import <React/RCTLinkingManager.h>', 1)
+          i = s.rindex('@end')
+          s = s[:i] + ('- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url '
+                       'options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options\n'
+                       '{\n  return [RCTLinkingManager application:application openURL:url options:options];\n}\n\n') + s[i:]
+          open(p, 'w').write(s)
+          PY
+          grep -n "RCTLinkingManager" ios/QAMadeEasyShop/AppDelegate.mm
           cd ios && pod install
       - name: Build the app for the iOS Simulator
         working-directory: rnapp/ios

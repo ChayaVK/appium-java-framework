@@ -77,8 +77,8 @@ export default function PracticeScreen({ onBack }) {
     <View style={s.screen}>
       <Header title="Interview practice" onBack={onBack} />
       {banner ? (
-        <View {...tid('toast_banner')} style={{ backgroundColor: C.navy, padding: 12 }}>
-          <Text style={{ color: C.white, textAlign: 'center', fontWeight: '700' }}>{banner}</Text>
+        <View style={{ backgroundColor: C.navy, padding: 12 }}>
+          <Text {...tid('toast_banner')} style={{ color: C.white, textAlign: 'center', fontWeight: '700' }}>{banner}</Text>
         </View>
       ) : null}
       <ScrollView {...tid('practice_scroll')} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
@@ -101,7 +101,7 @@ export default function PracticeScreen({ onBack }) {
 
         <Text style={[s.h2, { marginTop: 24 }]}>OTP login</Text>
         <Text style={s.label}>One-time code</Text>
-        <TextInput {...tid('otp_input')} style={s.input} value={otp} onChangeText={setOtp} keyboardType="number-pad" maxLength={7} placeholder="Enter the 6-digit code" returnKeyType="done" />
+        <TextInput {...tid('otp_input')} style={s.input} value={otp} onChangeText={setOtp} keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'number-pad'} maxLength={7} placeholder="Enter the 6-digit code" returnKeyType="done" />
         <Button id="verify_otp_button" label="Verify" onPress={verifyOtp} />
         <Text {...tid('otp_result')} style={[s.p, { marginTop: 8 }]}>{otpResult}</Text>
 
