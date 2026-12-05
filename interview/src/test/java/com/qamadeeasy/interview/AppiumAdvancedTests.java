@@ -146,7 +146,11 @@ public class AppiumAdvancedTests extends InterviewBase {
         Rectangle r = el("cart_button").getRect();
         BufferedImage screen = ImageIO.read(new ByteArrayInputStream(driver.getScreenshotAs(OutputType.BYTES)));
         double scale = screen.getWidth() / (double) driver.manage().window().getSize().getWidth();
-        ImageIO.write(screen.getSubimage((int) (r.x * scale), (int) (r.y * scale), (int) (r.width * scale), (int) (r.height * scale)), "png", png.toFile());
+        BufferedImage icon = screen.getSubimage((int) (r.x * scale), (int) (r.y * scale), (int) (r.width * scale), (int) (r.height * scale));
+        // The plugin compares at the screen size in points (an iPhone screenshot is 3 times larger), so save the icon at that size
+        BufferedImage small = new BufferedImage(r.width, r.height, BufferedImage.TYPE_INT_RGB);
+        small.createGraphics().drawImage(icon.getScaledInstance(r.width, r.height, java.awt.Image.SCALE_SMOOTH), 0, 0, null);
+        ImageIO.write(small, "png", png.toFile());
 
         // --- Episode 38 code ---
         String cart = Base64.getEncoder().encodeToString(
