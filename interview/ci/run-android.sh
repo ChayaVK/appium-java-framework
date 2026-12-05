@@ -64,13 +64,20 @@ step "Episode 37: one-time fingerprint set-up on the emulator"
 if python3 ci/enroll_fingerprint.py; then ENROLLED=true; else ENROLLED=false; FAILED=1; fi
 adb shell input keyevent KEYCODE_HOME
 
+step "Episode 35: skip Chrome's first-run screens on the test emulator"
+adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+adb shell am set-debug-app --persistent com.android.chrome
+adb shell pm list packages | grep -i chrome || echo "(Chrome not installed on this image)"
+
 step "Episodes 24, 25, 38: Appium with the images plugin"
 appium driver doctor uiautomator2 2>&1 | tail -15
 appium --log appium.log --use-plugins=images --allow-insecure uiautomator2:chromedriver_autodownload > /dev/null 2>&1 &
 sleep 8
 
 step "Java code from the episodes"
+adb logcat -c
 mvn -B test -Dsuite=android.xml -Dudid=emulator-5554 -Dfingerprint.enrolled=$ENROLLED; check java-tests
+adb logcat -d | grep -i "Deep link received" | tail -5
 
 step "Episode 42: two emulators in parallel"
 EMULATOR="$ANDROID_HOME/emulator/emulator"

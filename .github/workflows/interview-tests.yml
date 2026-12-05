@@ -90,6 +90,8 @@ jobs:
           npm install -g appium@3
           appium driver install xcuitest
           appium plugin install images
+      - name: Episode 41 - ffmpeg for screen recording on iOS
+        run: brew install ffmpeg
       - name: Download the practice app
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |

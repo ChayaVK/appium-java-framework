@@ -24,8 +24,8 @@ public class MobileBasicsTests extends InterviewBase {
     @Test
     public void ep04_backgroundKeepsTheCart() {
         login();
-        el("add_to_cart_1").click();
-        el("add_to_cart_2").click();
+        el("add_to_cart_5").click();   // the list is sorted A to Z: Bluetooth Speaker (5) and Phone Stand (4) come first
+        el("add_to_cart_4").click();
         String before = el("cart_badge").getText();
         Assert.assertEquals(before, "2");
 
@@ -78,7 +78,8 @@ public class MobileBasicsTests extends InterviewBase {
     /** Episode 11: open a deep link from the command line, logged in and logged out. */
     @Test
     public void ep11_deepLinkOpensTheProduct() throws Exception {
-        // Logged out: the app opens on the login screen, remembers the link, and opens the product after login
+        // Logged out, app not running: the link starts the app on the login screen; after login it opens the product
+        ((InteractsWithApps) driver).terminateApp(APP_ID);
         openLink("qmeshop://product/2");
         el("username_input");
         login2();

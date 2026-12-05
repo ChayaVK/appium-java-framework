@@ -178,9 +178,11 @@ public class AppiumBasicsTests extends InterviewBase {
             wheels.get(1).sendKeys(day);
             wheels.get(2).sendKeys(year);
             // ---
+            for (WebElement w : wheels) System.out.println("wheel value: " + w.getAttribute("value"));
             el("date_done_button").click();
         } else {
             String label = target.format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH));
+            wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.id("android:id/button1")));
             // --- Episode 32 code (Android) ---
             driver.findElement(AppiumBy.accessibilityId("Next month")).click();
             driver.findElement(AppiumBy.accessibilityId(label)).click();

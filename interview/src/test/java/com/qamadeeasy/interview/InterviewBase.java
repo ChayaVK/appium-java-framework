@@ -15,7 +15,9 @@ import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
@@ -95,6 +97,26 @@ public abstract class InterviewBase {
         System.out.println("===== " + test.getName() + " (" + (android ? "android" : "ios") + ")");
         ((InteractsWithApps) driver).terminateApp(APP_ID);
         ((InteractsWithApps) driver).activateApp(APP_ID);
+    }
+
+    /** When a test fails, print the IDs and texts on the screen, to see what was showing. */
+    @AfterMethod(alwaysRun = true)
+    public void dumpOnFailure(ITestResult result) {
+        if (result.isSuccess() || driver == null) return;
+        try {
+            dump(driver);
+        } catch (Exception e) {
+            System.out.println("(could not read the page source: " + e.getMessage() + ")");
+        }
+    }
+
+    static void dump(org.openqa.selenium.WebDriver driver) {
+        String src = driver.getPageSource();
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(content-desc|text|name|label|value)=\"([^\"]{1,80})\"").matcher(src);
+        java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<>();
+        while (m.find() && seen.size() < 120) seen.add(m.group(1) + "=" + m.group(2));
+        System.out.println("----- on screen: " + seen);
     }
 
     @AfterClass(alwaysRun = true)

@@ -92,8 +92,12 @@ public class SessionOptionsTests {
         // ---
         driver = new AndroidDriver(InterviewBase.serverUrl(), options);
         loginTitleIsShown();
-        String locale = String.valueOf(driver.executeScript("mobile: getDeviceInfo", java.util.Map.of())).replaceAll(".*locale=([^,}]+).*", "$1");
+        Object info = driver.executeScript("mobile: deviceInfo");
+        String locale = String.valueOf(((java.util.Map<?, ?>) info).get("locale"));
         System.out.println("Device locale during the session: " + locale);
+        driver.quit();
+        // Put the emulator back to English (US) for the other tests
+        driver = new AndroidDriver(InterviewBase.serverUrl(), InterviewBase.androidOptions().setLanguage("en").setLocale("US"));
         Assert.assertTrue(locale.startsWith("hi"), locale);
     }
 
@@ -134,8 +138,16 @@ public class SessionOptionsTests {
             driver = new IOSDriver(InterviewBase.serverUrl(), options);
             driver.get("https://example.com");
         }
-        String heading = new WebDriverWait(driver, Duration.ofSeconds(30))
-                .until(ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.cssSelector("h1"))).getText();
+        String heading;
+        try {
+            heading = new WebDriverWait(driver, Duration.ofSeconds(30))
+                    .until(ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.cssSelector("h1"))).getText();
+        } catch (RuntimeException e) {
+            System.out.println("URL: " + driver.getCurrentUrl() + " | title: " + driver.getTitle());
+            String src = driver.getPageSource();
+            System.out.println(src.substring(0, Math.min(2000, src.length())));
+            throw e;
+        }
         System.out.println("Page heading in the mobile browser: " + heading);
         Assert.assertEquals(heading, "Example Domain");
     }

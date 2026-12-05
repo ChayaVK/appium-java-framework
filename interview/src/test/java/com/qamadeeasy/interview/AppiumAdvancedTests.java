@@ -82,36 +82,39 @@ public class AppiumAdvancedTests extends InterviewBase {
             driver.executeScript("mobile: enrollBiometric", Map.of("isEnabled", true));
         }
         openFromMenu("menu_practice");
-
-        // No match first: the user is not logged in
         scrollTo("biometric_login_button", 4).click();
         sleep(2000);
         if (android) {
             // --- Episode 37 code (Android) ---
             ((AndroidDriver) driver).fingerPrint(2);   // not enrolled: no match
-        } else {
-            driver.executeScript("mobile: sendBiometricMatch",
-                    Map.of("type", "faceId", "match", false));
-        }
-        sleep(2000);
-        Assert.assertNotEquals(textIfPresent("biometric_result"), "Biometric login successful");
-
-        // Then a match
-        if (android) {
+            sleep(1500);
+            Assert.assertEquals(textIfPresent("biometric_result"), "Not logged in");
             ((AndroidDriver) driver).fingerPrint(1);   // enrolled finger: match
+            // ---
         } else {
-            // On iOS a failed Face ID shows "Try Again"
-            List<WebElement> again = driver.findElements(AppiumBy.accessibilityId("Try Again"));
-            if (!again.isEmpty()) {
-                again.get(0).click();
-                sleep(1500);
-            }
             // --- Episode 37 code (iOS) ---
             driver.executeScript("mobile: sendBiometricMatch",
                     Map.of("type", "faceId", "match", true));
+            // ---
         }
         wait.until(ExpectedConditions.textToBe(AppiumBy.accessibilityId("biometric_result"), "Biometric login successful"));
         System.out.println("Biometric result: " + el("biometric_result").getText());
+        if (!android) {
+            // A face that does not match: the user stays logged out
+            ((io.appium.java_client.InteractsWithApps) driver).terminateApp(APP_ID);
+            ((io.appium.java_client.InteractsWithApps) driver).activateApp(APP_ID);
+            openFromMenu("menu_practice");
+            scrollTo("biometric_login_button", 4).click();
+            sleep(2000);
+            driver.executeScript("mobile: sendBiometricMatch",
+                    Map.of("type", "faceId", "match", false));
+            sleep(2000);
+            List<WebElement> cancel = driver.findElements(AppiumBy.accessibilityId("Cancel"));
+            if (!cancel.isEmpty()) cancel.get(0).click();
+            sleep(1500);
+            Assert.assertNotEquals(textIfPresent("biometric_result"), "Biometric login successful");
+            System.out.println("No match: " + textIfPresent("biometric_result"));
+        }
     }
 
     private String textIfPresent(String id) {
