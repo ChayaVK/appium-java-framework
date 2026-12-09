@@ -35,12 +35,18 @@ public abstract class BaseTest {
      * so config.properties is used.
      */
     @BeforeClass(alwaysRun = true)
-    @Parameters({ "platform", "deviceName", "udid", "systemPort", "wdaLocalPort" })
+    @Parameters(
+        {
+            "platform", "deviceName", "udid", "systemPort", "chromedriverPort",
+            "wdaLocalPort",
+        }
+    )
     public void startSession(
         @Optional("") String platform,
         @Optional("") String deviceName,
         @Optional("") String udid,
         @Optional("") String systemPort,
+        @Optional("") String chromedriverPort,
         @Optional("") String wdaLocalPort
     ) {
         ConfigReader.setForThisThread("platform", platform);
@@ -48,6 +54,7 @@ public abstract class BaseTest {
         ConfigReader.setForThisThread(p + ".deviceName", deviceName);
         ConfigReader.setForThisThread(p + ".udid", udid);
         ConfigReader.setForThisThread("android.systemPort", systemPort);
+        ConfigReader.setForThisThread("android.chromedriverPort", chromedriverPort);
         ConfigReader.setForThisThread("ios.wdaLocalPort", wdaLocalPort);
         if (!DriverManager.hasDriver()) {
             DriverManager.setDriver(DriverFactory.createDriver());

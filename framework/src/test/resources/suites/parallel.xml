@@ -4,7 +4,8 @@
   Start both emulators first (adb devices must list emulator-5554 and
   emulator-5556), then run:
     mvn test -Dsuite=parallel.xml
-  Each <test> block is one device. It needs its own udid and its own systemPort.
+  Each <test> block is one device. It needs its own udid and its own ports:
+  systemPort (UiAutomator2) and chromedriverPort (web views).
 -->
 <suite name="QAMadeEasy Parallel" parallel="tests" thread-count="2" verbose="1">
     <listeners>
@@ -15,6 +16,7 @@
         <parameter name="platform" value="android"/>
         <parameter name="udid" value="emulator-5554"/>
         <parameter name="systemPort" value="8200"/>
+        <parameter name="chromedriverPort" value="9515"/>
         <groups><run><include name="smoke"/></run></groups>
         <packages><package name="com.qamadeeasy.tests"/></packages>
     </test>
@@ -22,6 +24,7 @@
         <parameter name="platform" value="android"/>
         <parameter name="udid" value="emulator-5556"/>
         <parameter name="systemPort" value="8201"/>
+        <parameter name="chromedriverPort" value="9516"/>
         <groups><run><include name="smoke"/></run></groups>
         <packages><package name="com.qamadeeasy.tests"/></packages>
     </test>

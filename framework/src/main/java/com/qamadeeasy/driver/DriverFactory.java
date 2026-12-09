@@ -58,6 +58,11 @@ public final class DriverFactory {
         if (!udid.isEmpty()) {
             options.setUdid(udid);
         }
+        // Port for Chromedriver, which drives the web view; parallel devices need their own
+        String chromedriverPort = ConfigReader.get("android.chromedriverPort");
+        if (!chromedriverPort.isEmpty()) {
+            options.setChromedriverPort(Integer.parseInt(chromedriverPort));
+        }
         return options;
     }
     // #endregion
