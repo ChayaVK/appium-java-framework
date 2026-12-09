@@ -27,7 +27,7 @@ public class FirstAndroidScript {
         driver.findElement(AppiumBy.accessibilityId("login_button")).click();
 
         // 4. Check where we landed
-        Thread.sleep(3000);   // a fixed pause for now; Chapter 7 shows a better way
+        Thread.sleep(3000);   // a fixed pause for now; Chapter 6 shows a better way
         WebElement count = driver.findElement(AppiumBy.accessibilityId("product_count"));
         System.out.println("Products screen says: " + count.getText());
         if (count.getText().equals("Showing 10 products")) {

@@ -15,4 +15,5 @@ appium --log appium.log > /dev/null 2>&1 &
 sleep 8
 echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "===END server-status"
 ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstAndroidScript com.qamadeeasy.appium.ch03.SafeScript \
-  com.qamadeeasy.appium.ch04.AndroidLocators com.qamadeeasy.appium.ch04.ProductButtons
+  com.qamadeeasy.appium.ch04.AndroidLocators com.qamadeeasy.appium.ch04.ProductButtons \
+  com.qamadeeasy.appium.ch05.ReadElements com.qamadeeasy.appium.ch05.FormsPlayground
