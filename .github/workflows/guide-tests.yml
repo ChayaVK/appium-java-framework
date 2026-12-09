@@ -88,9 +88,9 @@ jobs:
           sleep 8
           [ -f guide/ci-only-testng ] || ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstIosScript com.qamadeeasy.appium.ch04.IosLocators com.qamadeeasy.appium.ch05.IosForms com.qamadeeasy.appium.ch06.IosWaits com.qamadeeasy.appium.ch07.IosGestures com.qamadeeasy.appium.ch07.IosScroll com.qamadeeasy.appium.ch08.IosAlerts com.qamadeeasy.appium.ch09.IosAppCommands com.qamadeeasy.appium.ch10.IosWebView
           if [ -f guide/ci-only-parallel ]; then
-            ./guide/run-testng.sh "parallel|-Dsuite=parallel.xml"
+            ./guide/run-testng.sh "onebyone|-Dsuite=one-by-one.xml" "parallel|-Dsuite=parallel.xml"
           else
-            ./guide/run-testng.sh "shop-ios|-Dsuite=shop-suite.xml -Dplatform=ios" "logindata-ios|-Dtest=LoginDataTest -Dplatform=ios" "parallel|-Dsuite=parallel.xml"
+            ./guide/run-testng.sh "shop-ios|-Dsuite=shop-suite.xml -Dplatform=ios" "logindata-ios|-Dtest=LoginDataTest -Dplatform=ios" "onebyone|-Dsuite=one-by-one.xml" "parallel|-Dsuite=parallel.xml"
           fi
       - name: Save the TestNG reports
         if: always()
