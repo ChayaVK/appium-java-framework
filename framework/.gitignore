@@ -1,0 +1,16 @@
+# Build output
+target/
+# Results of a run (created again on every run)
+reports/
+screenshots/
+logs/
+appium.log
+# The practice app files are copied or downloaded, not committed
+apps/*.apk
+apps/*.app
+apps/*.zip
+# Personal IDE settings
+.idea/
+*.iml
+.vscode/
+.DS_Store
