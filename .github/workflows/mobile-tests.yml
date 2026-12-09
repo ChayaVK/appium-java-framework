@@ -99,6 +99,12 @@ jobs:
           echo "===OUT fw-android-extent"
           cat reports/ExtentReport.html 2>/dev/null || true
           echo "===END fw-android-extent"
+          echo "===OUT fw-android-cucumber-html"
+          cat target/cucumber/report.html 2>/dev/null || true
+          echo "===END fw-android-cucumber-html"
+          echo "===OUT fw-android-rerun"
+          cat target/cucumber/rerun.txt 2>/dev/null || true
+          echo "===END fw-android-rerun"
       # #endregion
       # #region android-upload
       - name: Upload report, screenshots and logs
@@ -192,6 +198,12 @@ jobs:
           echo "===OUT fw-ios-extent"
           cat reports/ExtentReport.html 2>/dev/null || true
           echo "===END fw-ios-extent"
+          echo "===OUT fw-ios-cucumber-html"
+          cat target/cucumber/report.html 2>/dev/null || true
+          echo "===END fw-ios-cucumber-html"
+          echo "===OUT fw-ios-rerun"
+          cat target/cucumber/rerun.txt 2>/dev/null || true
+          echo "===END fw-ios-rerun"
       # #endregion
       # #region ios-upload
       - name: Upload report, screenshots and logs
