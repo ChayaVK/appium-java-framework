@@ -18,4 +18,7 @@ echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "=
   com.qamadeeasy.appium.ch04.AndroidLocators com.qamadeeasy.appium.ch04.ProductButtons \
   com.qamadeeasy.appium.ch05.ReadElements com.qamadeeasy.appium.ch05.FormsPlayground \
   com.qamadeeasy.appium.ch06.WaitProblem com.qamadeeasy.appium.ch06.ImplicitWaitDemo \
-  com.qamadeeasy.appium.ch06.ExplicitWaitDemo com.qamadeeasy.appium.ch06.FluentWaitDemo
+  com.qamadeeasy.appium.ch06.ExplicitWaitDemo com.qamadeeasy.appium.ch06.FluentWaitDemo \
+  com.qamadeeasy.appium.ch07.AndroidGestures com.qamadeeasy.appium.ch07.FingerActions \
+  com.qamadeeasy.appium.ch07.AndroidScroll com.qamadeeasy.appium.ch08.AndroidAlerts \
+  com.qamadeeasy.appium.ch09.AndroidAppCommands com.qamadeeasy.appium.ch10.AndroidWebView

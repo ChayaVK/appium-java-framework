@@ -75,4 +75,4 @@ jobs:
         run: |
           appium --log appium.log > /dev/null 2>&1 &
           sleep 8
-          ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstIosScript com.qamadeeasy.appium.ch04.IosLocators com.qamadeeasy.appium.ch05.IosForms com.qamadeeasy.appium.ch06.IosWaits
+          ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstIosScript com.qamadeeasy.appium.ch04.IosLocators com.qamadeeasy.appium.ch05.IosForms com.qamadeeasy.appium.ch06.IosWaits com.qamadeeasy.appium.ch07.IosGestures com.qamadeeasy.appium.ch07.IosScroll com.qamadeeasy.appium.ch08.IosAlerts com.qamadeeasy.appium.ch09.IosAppCommands com.qamadeeasy.appium.ch10.IosWebView

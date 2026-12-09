@@ -66,13 +66,14 @@ public class ExplicitWaitDemo {
 
             // 4. A wait that gives up: a short wait for something that takes 3 seconds
             tap("load_data_button");
+            start = System.currentTimeMillis();
             try {
                 new WebDriverWait(driver, Duration.ofSeconds(1))
                         .until(ExpectedConditions.visibilityOfElementLocated(
                                 id("loaded_message")));
             } catch (TimeoutException e) {
-                String firstLine = e.getMessage().lines().findFirst().orElse("");
-                System.out.println("4. TimeoutException: " + firstLine);
+                System.out.println("4. TimeoutException after " + secondsSince(start)
+                        + ": the 1-second wait gave up");
             }
         } finally {
             driver.quit();
