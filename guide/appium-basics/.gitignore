@@ -1,0 +1,5 @@
+cp.txt
+target/
+apps/*.apk
+apps/*.app
+apps/*.zip

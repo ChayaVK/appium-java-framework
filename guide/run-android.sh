@@ -1,0 +1,17 @@
+#!/bin/bash
+# Used by GitHub Actions inside the emulator step: prints the set-up checks, then runs the guide's Android programs.
+adb wait-for-device
+adb shell settings put global hide_error_dialogs 1
+adb shell input keyevent KEYCODE_HOME
+sleep 5
+strip() { sed 's/\x1b\[[0-9;]*m//g'; }
+echo "===OUT versions"; java -version 2>&1; node -v; appium -v; echo "===END versions"
+echo "===OUT driver-list"; appium driver list --installed 2>&1 | strip; echo "===END driver-list"
+echo "===OUT adb-devices"; adb devices; echo "===END adb-devices"
+echo "===OUT doctor"; appium driver doctor uiautomator2 2>&1 | strip; echo "===END doctor"
+echo "===OUT adb-install"; adb install guide/appium-basics/apps/QAMadeEasyShop.apk; echo "===END adb-install"
+echo "===OUT pm-list"; adb shell pm list packages | grep qamadeeasy; echo "===END pm-list"
+appium --log appium.log > /dev/null 2>&1 &
+sleep 8
+echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "===END server-status"
+./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstAndroidScript com.qamadeeasy.appium.ch03.SafeScript
