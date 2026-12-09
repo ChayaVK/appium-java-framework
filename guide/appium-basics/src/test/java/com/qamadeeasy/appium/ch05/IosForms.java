@@ -51,11 +51,14 @@ public class IosForms {
             name.sendKeys("Ravi\n");
             System.out.println("typed again: " + typed.getText());
 
-            // An iOS switch reports its state in "value": 0 is off, 1 is on
+            // A switch: read its "value" and the status text, tap, read both again
             WebElement sw = find("notifications_switch");
-            System.out.println("switch value: " + sw.getAttribute("value"));
+            System.out.println("switch value: " + sw.getAttribute("value")
+                    + ", status: " + find("notifications_status").getText());
             sw.click();
-            System.out.println("after tap: " + sw.getAttribute("value"));
+            Thread.sleep(500);
+            System.out.println("after tap: " + sw.getAttribute("value")
+                    + ", status: " + find("notifications_status").getText());
 
             find("city_dropdown").click();
             Thread.sleep(1000);
