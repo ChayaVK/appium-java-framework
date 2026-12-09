@@ -9,8 +9,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * A hybrid screen: native text at the top, a web page below.
- * Native elements are found in the NATIVE_APP context; web elements need the WEBVIEW
- * context.
+ * Native elements are found in the NATIVE_APP context;
+ * web elements need the WEBVIEW context.
  */
 public class WebViewPage extends BasePage {
 

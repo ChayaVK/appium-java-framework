@@ -19,8 +19,8 @@
         <extent.version>5.1.2</extent.version>
         <jackson.version>2.18.2</jackson.version>
         <log4j.version>2.24.3</log4j.version>
-        <!-- Which TestNG suite to run. Change it on the command line: mvn test
-             -Dsuite=smoke.xml -->
+        <!-- Which TestNG suite to run. Change it on the command line:
+             mvn test -Dsuite=smoke.xml -->
         <suite>regression.xml</suite>
     </properties>
 
@@ -70,8 +70,8 @@
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
-        <!-- Log4j 2: logging, plus a bridge so the Appium client's logs go to the same
-             place -->
+        <!-- Log4j 2: logging, plus a bridge so the Appium client's logs
+             go to the same place -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>

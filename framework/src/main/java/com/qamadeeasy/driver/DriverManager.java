@@ -4,8 +4,8 @@ import io.appium.java_client.AppiumDriver;
 
 /**
  * Holds one driver per test thread.
- * ThreadLocal means two tests running in parallel each get their own driver and never share
- * one.
+ * ThreadLocal means two tests running in parallel each get their own driver
+ * and never share one.
  */
 public final class DriverManager {
 

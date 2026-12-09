@@ -17,8 +17,8 @@ import org.apache.logging.log4j.Logger;
 
 /**
  * Creates an AndroidDriver or an IOSDriver, depending on the "platform" setting.
- * Each option below becomes a capability that tells the Appium server which device and app
- * to use.
+ * Each option below becomes a capability that tells the Appium server
+ * which device and app to use.
  */
 public final class DriverFactory {
 
@@ -64,17 +64,15 @@ public final class DriverFactory {
             .setApp(appPath(ConfigReader.get("ios.app")))
             .setBundleId(ConfigReader.get("ios.bundleId"))
             .setWdaLocalPort(ConfigReader.getInt("ios.wdaLocalPort"))
-            // The first iOS run builds WebDriverAgent on the simulator, which can take a
-            // few minutes
+            // The first iOS run builds WebDriverAgent, which can take a few minutes
             .setWdaLaunchTimeout(Duration.ofMinutes(5))
             .setNewCommandTimeout(Duration.ofSeconds(120));
-        // Give Appium more time and more tries to connect to web views (used by
-        // WebViewTests)
+        // More time and more tries to connect to web views (used by WebViewTests)
         options.amend("appium:webviewConnectTimeout", 20000);
         options.amend("appium:webviewConnectRetries", 20);
-        // On newer iOS versions the web page can be listed under a WebKit process name
-        // instead of the app's bundle ID; "*" tells Appium to look at every app's web pages
-        // (fine on a test device).
+        // On newer iOS versions the web page can be listed under a WebKit process
+        // name instead of the app's bundle ID; "*" tells Appium to look at every
+        // app's web pages (fine on a test device).
         options.amend("appium:additionalWebviewBundleIds", List.of("*"));
         String version = ConfigReader.get("ios.platformVersion");
         if (!version.isEmpty()) {

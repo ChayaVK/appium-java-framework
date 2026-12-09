@@ -6,8 +6,8 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.qamadeeasy.config.ConfigReader;
 
 /**
- * Creates the HTML report (reports/ExtentReport.html) and keeps one report entry per test
- * thread.
+ * Creates the HTML report (reports/ExtentReport.html)
+ * and keeps one report entry per test thread.
  */
 public final class ExtentManager {
 

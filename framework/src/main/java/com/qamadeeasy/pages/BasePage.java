@@ -87,17 +87,17 @@ public abstract class BasePage {
 
     /** Closes the on-screen keyboard if it is open. */
     public void hideKeyboard() {
-        if (
-            !(driver instanceof HasOnScreenKeyboard keyboard) || !keyboard.isKeyboardShown()
-        ) {
+        if (!(driver instanceof HasOnScreenKeyboard keyboard)) {
+            return;
+        }
+        if (!keyboard.isKeyboardShown()) {
             return;
         }
         if (ConfigReader.isAndroid()) {
             ((HidesKeyboard) driver).hideKeyboard();
             return;
         }
-        // iOS has no "hide keyboard" key on iPhones, so tap the keyboard's Done or Return
-        // key instead.
+        // iPhones have no "hide keyboard" key, so tap the keyboard's Done or Return key.
         List<WebElement> keys = driver.findElements(
             AppiumBy.iOSClassChain(
                 "**/XCUIElementTypeKeyboard/**/XCUIElementTypeButton"
@@ -115,8 +115,8 @@ public abstract class BasePage {
                 d -> !keyboard.isKeyboardShown()
             );
         } catch (TimeoutException e) {
-            // Still open (no Done/Return key on this keyboard): carry on, the next scroll
-            // usually closes it
+            // Still open (no Done/Return key on this keyboard): carry on,
+            // the next scroll usually closes it
         }
     }
 

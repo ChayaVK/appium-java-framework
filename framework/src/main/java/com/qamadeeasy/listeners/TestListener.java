@@ -22,10 +22,8 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestStart(ITestResult result) {
-        String name =
-            result.getTestClass().getRealClass().getSimpleName() +
-            " - " +
-            result.getMethod().getMethodName();
+        String className = result.getInstance().getClass().getSimpleName();
+        String name = className + " - " + result.getMethod().getMethodName();
         ExtentManager.startTest(name, result.getMethod().getDescription());
         LOG.info("START  {}", name);
     }
@@ -61,10 +59,7 @@ public class TestListener implements ITestListener {
         ExtentManager.getTest().fail(result.getThrowable());
     }
 
-    /**
-     * Saves the screen's element tree next to the screenshot; it shows exactly what Appium
-     * could see.
-     */
+    /** Saves the screen's element tree next to the screenshot: what Appium could see. */
     private void savePageSource(String testName) {
         try {
             String source = DriverManager.getDriver().getPageSource();

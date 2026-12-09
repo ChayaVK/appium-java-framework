@@ -7,6 +7,7 @@ import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Interaction;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
@@ -25,52 +26,59 @@ public final class Gestures {
         return new Point(r.getX() + r.getWidth() / 2, r.getY() + r.getHeight() / 2);
     }
 
-    /** Moves one finger from one point to another, taking the given time. */
-    public static void swipe(AppiumDriver driver, Point from, Point to, Duration duration) {
-        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
-        Sequence swipe = new Sequence(finger, 1)
-            .addAction(
-                finger.createPointerMove(
-                    Duration.ZERO,
-                    PointerInput.Origin.viewport(),
-                    from.getX(),
-                    from.getY()
-                )
-            )
-            .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
-            .addAction(new Pause(finger, Duration.ofMillis(200)))
-            .addAction(
-                finger.createPointerMove(
-                    duration,
-                    PointerInput.Origin.viewport(),
-                    to.getX(),
-                    to.getY()
-                )
-            )
-            .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
-        driver.perform(List.of(swipe));
+    // #region helpers
+    private static PointerInput finger() {
+        return new PointerInput(PointerInput.Kind.TOUCH, "finger");
     }
 
+    /** The finger moves to a point on the screen, taking the given time. */
+    private static Interaction moveTo(PointerInput finger, Duration time, Point p) {
+        PointerInput.Origin screen = PointerInput.Origin.viewport();
+        return finger.createPointerMove(time, screen, p.getX(), p.getY());
+    }
+
+    private static Interaction down(PointerInput finger) {
+        return finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg());
+    }
+
+    private static Interaction up(PointerInput finger) {
+        return finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg());
+    }
+
+    private static Pause pause(PointerInput finger, long millis) {
+        return new Pause(finger, Duration.ofMillis(millis));
+    }
+    // #endregion
+
+    // #region swipe
+    /** Moves one finger from one point to another, taking the given time. */
+    public static void swipe(AppiumDriver driver, Point from, Point to, Duration duration) {
+        PointerInput finger = finger();
+        Sequence swipe = new Sequence(finger, 1)
+            .addAction(moveTo(finger, Duration.ZERO, from)) // finger above the start point
+            .addAction(down(finger))                        // touch the screen
+            .addAction(pause(finger, 200))
+            .addAction(moveTo(finger, duration, to))        // slide to the end point
+            .addAction(up(finger));                         // lift the finger
+        driver.perform(List.of(swipe));
+    }
+    // #endregion
+
     /** Swipes across an element to the left or right, using most of its width. */
-    public static void swipeElement(
-        AppiumDriver driver,
-        WebElement element,
-        String direction
-    ) {
+    public static void swipeElement(AppiumDriver driver, WebElement element, String side) {
         Rectangle r = element.getRect();
         int y = r.getY() + r.getHeight() / 2;
         int left = r.getX() + (int) (r.getWidth() * 0.15);
         int right = r.getX() + (int) (r.getWidth() * 0.85);
-        if ("left".equalsIgnoreCase(direction)) {
+        if ("left".equalsIgnoreCase(side)) {
             swipe(driver, new Point(right, y), new Point(left, y), Duration.ofMillis(600));
         } else {
             swipe(driver, new Point(left, y), new Point(right, y), Duration.ofMillis(600));
         }
     }
 
-    /**
-     * Scrolls down to show what is below: one swipe with the finger moving up the screen.
-     */
+    // #region scroll
+    /** Scrolls down to show what is below: the finger moves up the screen. */
     public static void scrollDown(AppiumDriver driver) {
         Dimension size = driver.manage().window().getSize();
         int x = size.getWidth() / 2;
@@ -79,10 +87,7 @@ public final class Gestures {
         swipe(driver, from, to, Duration.ofMillis(700));
     }
 
-    /**
-     * Scrolls back up to show what is above: one swipe with the finger moving down the
-     * screen.
-     */
+    /** Scrolls back up to show what is above: the finger moves down the screen. */
     public static void scrollUp(AppiumDriver driver) {
         Dimension size = driver.manage().window().getSize();
         int x = size.getWidth() / 2;
@@ -90,79 +95,44 @@ public final class Gestures {
         Point to = new Point(x, (int) (size.getHeight() * 0.75));
         swipe(driver, from, to, Duration.ofMillis(700));
     }
+    // #endregion
 
     /** Presses and holds on an element. */
     public static void longPress(AppiumDriver driver, WebElement element, Duration hold) {
-        Point p = centre(element);
-        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        PointerInput finger = finger();
         Sequence press = new Sequence(finger, 1)
-            .addAction(
-                finger.createPointerMove(
-                    Duration.ZERO,
-                    PointerInput.Origin.viewport(),
-                    p.getX(),
-                    p.getY()
-                )
-            )
-            .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
+            .addAction(moveTo(finger, Duration.ZERO, centre(element)))
+            .addAction(down(finger))
             .addAction(new Pause(finger, hold))
-            .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            .addAction(up(finger));
         driver.perform(List.of(press));
     }
 
     /** Taps an element twice, quickly. */
     public static void doubleTap(AppiumDriver driver, WebElement element) {
-        Point p = centre(element);
-        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        PointerInput finger = finger();
         Sequence taps = new Sequence(finger, 1)
-            .addAction(
-                finger.createPointerMove(
-                    Duration.ZERO,
-                    PointerInput.Origin.viewport(),
-                    p.getX(),
-                    p.getY()
-                )
-            )
-            .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
-            .addAction(new Pause(finger, Duration.ofMillis(80)))
-            .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()))
-            .addAction(new Pause(finger, Duration.ofMillis(120)))
-            .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
-            .addAction(new Pause(finger, Duration.ofMillis(80)))
-            .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            .addAction(moveTo(finger, Duration.ZERO, centre(element)))
+            .addAction(down(finger))
+            .addAction(pause(finger, 80))
+            .addAction(up(finger))
+            .addAction(pause(finger, 120))
+            .addAction(down(finger))
+            .addAction(pause(finger, 80))
+            .addAction(up(finger));
         driver.perform(List.of(taps));
     }
 
     /** Picks up one element and drops it on another. */
-    public static void dragAndDrop(
-        AppiumDriver driver,
-        WebElement source,
-        WebElement target
-    ) {
-        Point from = centre(source);
-        Point to = centre(target);
-        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+    public static void dragAndDrop(AppiumDriver driver, WebElement from, WebElement to) {
+        PointerInput finger = finger();
         Sequence drag = new Sequence(finger, 1)
-            .addAction(
-                finger.createPointerMove(
-                    Duration.ZERO,
-                    PointerInput.Origin.viewport(),
-                    from.getX(),
-                    from.getY()
-                )
-            )
-            .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))
-            .addAction(new Pause(finger, Duration.ofMillis(400)))
-            .addAction(
-                finger.createPointerMove(
-                    Duration.ofMillis(1200),
-                    PointerInput.Origin.viewport(),
-                    to.getX(),
-                    to.getY()
-                )
-            )
-            .addAction(new Pause(finger, Duration.ofMillis(300)))
-            .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            .addAction(moveTo(finger, Duration.ZERO, centre(from)))
+            .addAction(down(finger))
+            .addAction(pause(finger, 400))
+            .addAction(moveTo(finger, Duration.ofMillis(1200), centre(to)))
+            .addAction(pause(finger, 300))
+            .addAction(up(finger));
         driver.perform(List.of(drag));
     }
 }

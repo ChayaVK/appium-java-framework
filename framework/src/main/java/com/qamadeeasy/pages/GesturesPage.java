@@ -53,8 +53,8 @@ public class GesturesPage extends BasePage {
     }
 
     /**
-     * Waits until a result label shows the expected text (gestures update the screen after
-     * the finger lifts).
+     * Waits until a result label shows the expected text
+     * (gestures update the screen after the finger lifts).
      */
     public GesturesPage waitForResult(String resultId, String expected) {
         waitForText(resultId, expected);

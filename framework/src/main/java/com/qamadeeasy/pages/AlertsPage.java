@@ -6,8 +6,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 /**
  * Native alert dialogs.
  * driver.switchTo().alert() works on both platforms:
- * accept() taps the confirming button (OK / Delete), dismiss() taps the cancelling button
- * (Cancel).
+ * accept() taps the confirming button (OK / Delete),
+ * dismiss() taps the cancelling button (Cancel).
  */
 public class AlertsPage extends BasePage {
 

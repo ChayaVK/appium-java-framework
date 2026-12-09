@@ -52,14 +52,9 @@ public class ProductsPage extends BasePage {
         return text(PRODUCT_PRICE_PREFIX + productId);
     }
 
-    /**
-     * Distance of a product's price from the top of the screen. Used to check the sort
-     * order.
-     */
+    /** Distance of a product's price from the top of the screen (to check sorting). */
     public int priceY(int productId) {
-        return find(PRODUCT_PRICE_PREFIX + productId)
-            .getLocation()
-            .getY();
+        return find(PRODUCT_PRICE_PREFIX + productId).getLocation().getY();
     }
 
     public ProductsPage addToCart(int productId) {

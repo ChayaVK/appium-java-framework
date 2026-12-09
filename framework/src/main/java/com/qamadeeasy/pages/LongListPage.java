@@ -26,8 +26,7 @@ public class LongListPage extends BasePage {
     /**
      * Platform-native scrolling, which is faster than swiping in a loop.
      * Android: UiScrollable asks UiAutomator2 to scroll the list until the row appears.
-     * iOS: the "mobile: scroll" command asks XCUITest to scroll the list, one screen at a
-     * time.
+     * iOS: "mobile: scroll" asks XCUITest to scroll the list, one screen at a time.
      */
     public String scrollToItemNatively(int number) {
         String rowId = LIST_ITEM_PREFIX + number;

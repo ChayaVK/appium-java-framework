@@ -29,9 +29,9 @@ import org.testng.annotations.Parameters;
 public abstract class BaseTest {
 
     /**
-     * The optional parameters come from testng.xml in a parallel run, where each <test>
-     * block names its own device. In a normal run they are empty and config.properties is
-     * used.
+     * The optional parameters come from testng.xml in a parallel run, where each
+     * <test> block names its own device. In a normal run they are empty,
+     * so config.properties is used.
      */
     @BeforeClass(alwaysRun = true)
     @Parameters({ "platform", "deviceName", "udid", "systemPort", "wdaLocalPort" })

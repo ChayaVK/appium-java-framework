@@ -106,10 +106,7 @@ public class FormsPage extends BasePage {
         return this;
     }
 
-    /**
-     * Explicit wait: waits up to 10 seconds for the message that appears after about 3
-     * seconds.
-     */
+    /** Explicit wait: up to 10 seconds for the message that appears after about 3. */
     public String waitForLoadedMessage() {
         WebElement message = new WebDriverWait(driver, Duration.ofSeconds(10)).until(
             ExpectedConditions.visibilityOfElementLocated(id(LOADED_MESSAGE))
