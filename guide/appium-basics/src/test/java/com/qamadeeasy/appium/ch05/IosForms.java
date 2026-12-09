@@ -39,12 +39,17 @@ public class IosForms {
             find("menu_forms").click();
             Thread.sleep(1000);
 
-            // Type, clear and type again; "\n" presses Done and closes the keyboard
+            // Type; type again without clearing; clear; type again ("\n" presses Done)
             WebElement name = find("form_text_input");
+            WebElement typed = find("typed_text");
             name.sendKeys("Asha");
+            System.out.println(typed.getText());
+            name.sendKeys("Ravi");
+            System.out.println("sendKeys again: " + typed.getText());
             name.clear();
+            System.out.println("after clear: " + typed.getText());
             name.sendKeys("Ravi\n");
-            System.out.println(find("typed_text").getText());
+            System.out.println("typed again: " + typed.getText());
 
             // An iOS switch reports its state in "value": 0 is off, 1 is on
             WebElement sw = find("notifications_switch");

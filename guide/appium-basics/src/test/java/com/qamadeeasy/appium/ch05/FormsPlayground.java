@@ -34,15 +34,18 @@ public class FormsPlayground {
             find("menu_forms").click();
             Thread.sleep(1000);
 
-            // 1. Type, clear and type again
+            // 1. Type; type again without clearing; clear; type again
             WebElement name = find("form_text_input");
-            name.sendKeys("Asha");
             WebElement typed = find("typed_text");
+            name.sendKeys("Asha");
             System.out.println("1. " + typed.getText());
+            name.sendKeys("Ravi");
+            System.out.println("   sendKeys again: " + typed.getText());
             name.clear();
+            System.out.println("   after clear: " + typed.getText());
             name.sendKeys("Ravi");
             driver.hideKeyboard();
-            System.out.println("   after clear: " + typed.getText());
+            System.out.println("   typed again: " + typed.getText());
 
             // 2. A switch: read "checked", tap it, read it again
             WebElement sw = find("notifications_switch");
