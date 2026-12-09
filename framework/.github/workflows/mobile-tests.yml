@@ -97,6 +97,7 @@ jobs:
             logs/
             appium.log
             target/surefire-reports/
+            target/cucumber/
   # #endregion
 
   # #region ios
@@ -173,4 +174,5 @@ jobs:
             logs/
             appium.log
             target/surefire-reports/
+            target/cucumber/
   # #endregion
