@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Lifecycle Suite">
+    <test name="Lifecycle test">
+        <classes>
+            <class name="com.qamadeeasy.testng.ch03.LifecycleTest"/>
+        </classes>
+    </test>
+</suite>

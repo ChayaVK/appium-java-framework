@@ -14,7 +14,7 @@ echo "===OUT pm-list"; adb shell pm list packages | grep qamadeeasy; echo "===EN
 appium --allow-insecure="uiautomator2:chromedriver_autodownload" --log appium.log > /dev/null 2>&1 &
 sleep 8
 echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "===END server-status"
-./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstAndroidScript com.qamadeeasy.appium.ch03.SafeScript \
+[ -f guide/ci-only-testng ] || ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstAndroidScript com.qamadeeasy.appium.ch03.SafeScript \
   com.qamadeeasy.appium.ch04.AndroidLocators com.qamadeeasy.appium.ch04.ProductButtons \
   com.qamadeeasy.appium.ch05.ReadElements com.qamadeeasy.appium.ch05.FormsPlayground \
   com.qamadeeasy.appium.ch06.WaitProblem com.qamadeeasy.appium.ch06.ImplicitWaitDemo \
@@ -22,3 +22,11 @@ echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "=
   com.qamadeeasy.appium.ch07.AndroidGestures com.qamadeeasy.appium.ch07.FingerActions \
   com.qamadeeasy.appium.ch07.AndroidScroll com.qamadeeasy.appium.ch08.AndroidAlerts \
   com.qamadeeasy.appium.ch09.AndroidAppCommands com.qamadeeasy.appium.ch10.AndroidWebView
+./guide/run-testng.sh "first|-Dtest=FirstTest" "login|-Dtest=LoginTest" \
+  "lifecycle|-Dsuite=lifecycle.xml" "hard|-Dtest=HardAssertTest" "soft|-Dtest=SoftAssertTest" \
+  "attrs|-Dtest=AttributesTest" "depends|-Dtest=DependsTest" "suite|" \
+  "packages|-Dsuite=packages.xml" "smoke|-Dsuite=smoke.xml" "regression|-Dsuite=regression.xml" \
+  "groupscli|-Dtest=GroupsTest -Dgroups=smoke" "dp|-Dtest=DataProviderTest" \
+  "logindata|-Dtest=LoginDataTest" "csv|-Dtest=SearchCsvTest" "listeners|-Dsuite=listeners.xml" \
+  "retry|-Dtest=RetryTest" "retryall|-Dsuite=retry.xml" "shop|-Dsuite=shop-suite.xml" \
+  "shopsmoke|-Dsuite=shop-suite.xml -Dgroups=smoke"

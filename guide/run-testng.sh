@@ -1,0 +1,14 @@
+#!/bin/bash
+# Runs testng-basics suites. Each argument is  key|maven arguments
+# Output of each run is printed between ===OUT p3-key and ===END p3-key markers.
+cd "$(dirname "$0")/testng-basics" || exit 1
+mkdir -p apps && cp -R ../appium-basics/apps/QAMadeEasyShop.* apps/ 2>/dev/null
+mvn -B -q test-compile -Dsuite=testng.xml || exit 1
+for run in "$@"; do
+  key=${run%%|*}; args=${run#*|}
+  echo "===OUT p3-$key"
+  echo "\$ mvn test $args"
+  T=""; command -v timeout >/dev/null && T="timeout 900"
+  $T mvn -B test $args 2>&1
+  echo "===END p3-$key rc=$?"
+done

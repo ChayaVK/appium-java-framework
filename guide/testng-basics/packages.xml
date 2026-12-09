@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Package Suite">
+    <test name="Everything in ch06">
+        <parameter name="platform" value="ios"/>
+        <packages>
+            <package name="com.qamadeeasy.testng.ch06"/>
+        </packages>
+    </test>
+</suite>

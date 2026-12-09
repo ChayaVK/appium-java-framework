@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Regression Suite">
+    <test name="Regression without slow tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+                <exclude name="slow"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.qamadeeasy.testng.ch07.GroupsTest"/>
+        </classes>
+    </test>
+</suite>

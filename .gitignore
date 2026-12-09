@@ -21,3 +21,10 @@ learning/apps/*.app
 learning/apps/*.zip
 learning/screenshots/
 learning/appium.log
+
+# Guide projects: build output and run results
+guide/*/target/
+guide/*/test-output/
+guide/*/screenshots/
+guide/*/apps/*.apk
+guide/*/apps/*.app

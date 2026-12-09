@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="First Suite">
+    <test name="First tests">
+        <classes>
+            <class name="com.qamadeeasy.testng.ch02.FirstTest"/>
+            <class name="com.qamadeeasy.testng.ch02.LoginTest"/>
+        </classes>
+    </test>
+</suite>
