@@ -10,5 +10,9 @@ for run in "$@"; do
   echo "\$ mvn test $args"
   T=""; command -v timeout >/dev/null && T="timeout 900"
   $T mvn -B test $args 2>&1
-  echo "===END p3-$key rc=$?"
+  rc=$?
+  mkdir -p ../testng-reports
+  cp target/surefire-reports/emailable-report.html "../testng-reports/$key.html" 2>/dev/null
+  cp screenshots/*.png ../testng-reports/ 2>/dev/null
+  echo "===END p3-$key rc=$rc"
 done

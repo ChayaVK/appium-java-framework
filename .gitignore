@@ -28,3 +28,4 @@ guide/*/test-output/
 guide/*/screenshots/
 guide/*/apps/*.apk
 guide/*/apps/*.app
+guide/testng-reports/

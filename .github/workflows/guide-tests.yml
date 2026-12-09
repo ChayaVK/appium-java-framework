@@ -43,6 +43,13 @@ jobs:
       - name: Appium server log
         if: always()
         run: cat appium.log | sed 's/\x1b\[[0-9;]*m//g' | head -400 || true
+      - name: Save the TestNG reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-reports-android
+          path: guide/testng-reports
+          if-no-files-found: ignore
 
   ios:
     runs-on: macos-15
@@ -77,3 +84,10 @@ jobs:
           sleep 8
           [ -f guide/ci-only-testng ] || ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstIosScript com.qamadeeasy.appium.ch04.IosLocators com.qamadeeasy.appium.ch05.IosForms com.qamadeeasy.appium.ch06.IosWaits com.qamadeeasy.appium.ch07.IosGestures com.qamadeeasy.appium.ch07.IosScroll com.qamadeeasy.appium.ch08.IosAlerts com.qamadeeasy.appium.ch09.IosAppCommands com.qamadeeasy.appium.ch10.IosWebView
           ./guide/run-testng.sh "shop-ios|-Dsuite=shop-suite.xml -Dplatform=ios" "logindata-ios|-Dtest=LoginDataTest -Dplatform=ios" "parallel|-Dsuite=parallel.xml"
+      - name: Save the TestNG reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-reports-ios
+          path: guide/testng-reports
+          if-no-files-found: ignore
