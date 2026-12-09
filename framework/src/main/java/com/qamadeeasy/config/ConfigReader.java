@@ -15,12 +15,19 @@ public final class ConfigReader {
 
     private static final Properties PROPS = new Properties();
     // Values set for one test thread only, for example a different device in a parallel run
-    private static final ThreadLocal<Map<String, String>> THREAD_VALUES = ThreadLocal.withInitial(HashMap::new);
+    private static final ThreadLocal<Map<String, String>> THREAD_VALUES =
+        ThreadLocal.withInitial(HashMap::new);
 
     static {
-        try (InputStream in = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties")) {
+        try (
+            InputStream in = ConfigReader.class
+                .getClassLoader()
+                .getResourceAsStream("config.properties")
+        ) {
             if (in == null) {
-                throw new IllegalStateException("config.properties was not found in src/test/resources");
+                throw new IllegalStateException(
+                    "config.properties was not found in src/test/resources"
+                );
             }
             PROPS.load(in);
         } catch (IOException e) {
@@ -28,8 +35,7 @@ public final class ConfigReader {
         }
     }
 
-    private ConfigReader() {
-    }
+    private ConfigReader() {}
 
     /**
      * Returns the value for a key. Order of priority:

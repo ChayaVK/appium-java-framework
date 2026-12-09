@@ -6,26 +6,25 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import java.time.Duration;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Creates an AndroidDriver or an IOSDriver, depending on the "platform" setting.
- * Each option below becomes a capability that tells the Appium server which device and app to use.
+ * Each option below becomes a capability that tells the Appium server which device and app
+ * to use.
  */
 public final class DriverFactory {
 
     private static final Logger LOG = LogManager.getLogger(DriverFactory.class);
 
-    private DriverFactory() {
-    }
+    private DriverFactory() {}
 
     public static AppiumDriver createDriver() {
         URL server = serverUrl();
@@ -37,19 +36,21 @@ public final class DriverFactory {
             LOG.info("Starting an iOS session on {}", server);
             return new IOSDriver(server, iosOptions());
         }
-        throw new IllegalArgumentException("platform must be android or ios, but was: " + ConfigReader.platform());
+        throw new IllegalArgumentException(
+            "platform must be android or ios, but was: " + ConfigReader.platform()
+        );
     }
 
     static UiAutomator2Options androidOptions() {
         UiAutomator2Options options = new UiAutomator2Options()
-                .setDeviceName(ConfigReader.get("android.deviceName"))
-                .setApp(appPath(ConfigReader.get("android.app")))
-                .setAppPackage(ConfigReader.get("android.appPackage"))
-                .setAppActivity(ConfigReader.get("android.appActivity"))
-                .setAutoGrantPermissions(true)
-                .setSystemPort(ConfigReader.getInt("android.systemPort"))
-                .setNewCommandTimeout(Duration.ofSeconds(120))
-                .setAdbExecTimeout(Duration.ofSeconds(60));
+            .setDeviceName(ConfigReader.get("android.deviceName"))
+            .setApp(appPath(ConfigReader.get("android.app")))
+            .setAppPackage(ConfigReader.get("android.appPackage"))
+            .setAppActivity(ConfigReader.get("android.appActivity"))
+            .setAutoGrantPermissions(true)
+            .setSystemPort(ConfigReader.getInt("android.systemPort"))
+            .setNewCommandTimeout(Duration.ofSeconds(120))
+            .setAdbExecTimeout(Duration.ofSeconds(60));
         String udid = ConfigReader.get("android.udid");
         if (!udid.isEmpty()) {
             options.setUdid(udid);
@@ -59,18 +60,21 @@ public final class DriverFactory {
 
     static XCUITestOptions iosOptions() {
         XCUITestOptions options = new XCUITestOptions()
-                .setDeviceName(ConfigReader.get("ios.deviceName"))
-                .setApp(appPath(ConfigReader.get("ios.app")))
-                .setBundleId(ConfigReader.get("ios.bundleId"))
-                .setWdaLocalPort(ConfigReader.getInt("ios.wdaLocalPort"))
-                // The first iOS run builds WebDriverAgent on the simulator, which can take a few minutes
-                .setWdaLaunchTimeout(Duration.ofMinutes(5))
-                .setNewCommandTimeout(Duration.ofSeconds(120));
-        // Give Appium more time and more tries to connect to web views (used by WebViewTests)
+            .setDeviceName(ConfigReader.get("ios.deviceName"))
+            .setApp(appPath(ConfigReader.get("ios.app")))
+            .setBundleId(ConfigReader.get("ios.bundleId"))
+            .setWdaLocalPort(ConfigReader.getInt("ios.wdaLocalPort"))
+            // The first iOS run builds WebDriverAgent on the simulator, which can take a
+            // few minutes
+            .setWdaLaunchTimeout(Duration.ofMinutes(5))
+            .setNewCommandTimeout(Duration.ofSeconds(120));
+        // Give Appium more time and more tries to connect to web views (used by
+        // WebViewTests)
         options.amend("appium:webviewConnectTimeout", 20000);
         options.amend("appium:webviewConnectRetries", 20);
-        // On newer iOS versions the web page can be listed under a WebKit process name instead of
-        // the app's bundle ID; "*" tells Appium to look at every app's web pages (fine on a test device).
+        // On newer iOS versions the web page can be listed under a WebKit process name
+        // instead of the app's bundle ID; "*" tells Appium to look at every app's web pages
+        // (fine on a test device).
         options.amend("appium:additionalWebviewBundleIds", List.of("*"));
         String version = ConfigReader.get("ios.platformVersion");
         if (!version.isEmpty()) {
@@ -87,8 +91,13 @@ public final class DriverFactory {
     private static String appPath(String path) {
         File file = new File(path);
         if (!file.exists()) {
-            throw new IllegalStateException("App file not found: " + file.getAbsolutePath()
-                    + ". Put the app in the apps folder or pass its path with -D" + ConfigReader.platform() + ".app=...");
+            throw new IllegalStateException(
+                "App file not found: " +
+                    file.getAbsolutePath() +
+                    ". Put the app in the apps folder or pass its path with -D" +
+                    ConfigReader.platform() +
+                    ".app=..."
+            );
         }
         return file.getAbsolutePath();
     }
@@ -97,7 +106,10 @@ public final class DriverFactory {
         try {
             return URI.create(ConfigReader.get("appium.url")).toURL();
         } catch (MalformedURLException e) {
-            throw new IllegalArgumentException("appium.url is not a valid URL: " + ConfigReader.get("appium.url"), e);
+            throw new IllegalArgumentException(
+                "appium.url is not a valid URL: " + ConfigReader.get("appium.url"),
+                e
+            );
         }
     }
 }

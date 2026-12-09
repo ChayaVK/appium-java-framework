@@ -7,15 +7,14 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.HasOnScreenKeyboard;
 import io.appium.java_client.HidesKeyboard;
+import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
-import java.util.List;
 
 /**
  * Common actions every page needs: find, tap, type, read text, wait and scroll.
@@ -29,7 +28,10 @@ public abstract class BasePage {
 
     protected BasePage() {
         this.driver = DriverManager.getDriver();
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getInt("timeout.seconds")));
+        this.wait = new WebDriverWait(
+            driver,
+            Duration.ofSeconds(ConfigReader.getInt("timeout.seconds"))
+        );
     }
 
     /** Locator for an automation ID. */
@@ -65,8 +67,9 @@ public abstract class BasePage {
     /** True if the element appears within the given number of seconds. */
     protected boolean isVisible(String automationId, int seconds) {
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(seconds))
-                    .until(ExpectedConditions.visibilityOfElementLocated(id(automationId)));
+            new WebDriverWait(driver, Duration.ofSeconds(seconds)).until(
+                ExpectedConditions.visibilityOfElementLocated(id(automationId))
+            );
             return true;
         } catch (TimeoutException e) {
             return false;
@@ -84,33 +87,45 @@ public abstract class BasePage {
 
     /** Closes the on-screen keyboard if it is open. */
     public void hideKeyboard() {
-        if (!(driver instanceof HasOnScreenKeyboard keyboard) || !keyboard.isKeyboardShown()) {
+        if (
+            !(driver instanceof HasOnScreenKeyboard keyboard) || !keyboard.isKeyboardShown()
+        ) {
             return;
         }
         if (ConfigReader.isAndroid()) {
             ((HidesKeyboard) driver).hideKeyboard();
             return;
         }
-        // iOS has no "hide keyboard" key on iPhones, so tap the keyboard's Done or Return key instead.
-        List<WebElement> keys = driver.findElements(AppiumBy.iOSClassChain(
-                "**/XCUIElementTypeKeyboard/**/XCUIElementTypeButton[`name == 'Done' OR name == 'done' OR name == 'Return' OR name == 'return'`]"));
+        // iOS has no "hide keyboard" key on iPhones, so tap the keyboard's Done or Return
+        // key instead.
+        List<WebElement> keys = driver.findElements(
+            AppiumBy.iOSClassChain(
+                "**/XCUIElementTypeKeyboard/**/XCUIElementTypeButton"
+                    + "[`name == 'Done' OR name == 'done'"
+                    + " OR name == 'Return' OR name == 'return'`]"
+            )
+        );
         if (!keys.isEmpty()) {
             keys.get(0).click();
         }
         // The keyboard slides away with an animation; wait until it has gone,
         // so the next tap does not land on the keyboard while it is still moving.
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> !keyboard.isKeyboardShown());
+            new WebDriverWait(driver, Duration.ofSeconds(3)).until(
+                d -> !keyboard.isKeyboardShown()
+            );
         } catch (TimeoutException e) {
-            // Still open (no Done/Return key on this keyboard): carry on, the next scroll usually closes it
+            // Still open (no Done/Return key on this keyboard): carry on, the next scroll
+            // usually closes it
         }
     }
 
     /**
-     * Scrolls down until the element is well inside the screen, at most maxSwipes swipes. Works on both platforms.
-     * "Displayed" alone is not enough: an element at the very bottom edge can count as displayed
-     * while a tap on it misses, so we also check its position. If the screen cannot scroll any further
-     * (the element stays in the same place after a swipe), the element is as far up as it can go.
+     * Scrolls down until the element is well inside the screen, at most maxSwipes swipes.
+     * Works on both platforms. "Displayed" alone is not enough: an element at the very
+     * bottom edge can count as displayed while a tap on it misses, so we also check its
+     * position. If the screen cannot scroll any further (the element stays in the same
+     * place after a swipe), the element is as far up as it can go.
      */
     protected WebElement scrollTo(String automationId, int maxSwipes) {
         int screenHeight = driver.manage().window().getSize().getHeight();
@@ -119,7 +134,9 @@ public abstract class BasePage {
             List<WebElement> found = driver.findElements(id(automationId));
             if (!found.isEmpty() && found.get(0).isDisplayed()) {
                 Rectangle r = found.get(0).getRect();
-                boolean wellInside = r.getY() > screenHeight * 0.12 && r.getY() + r.getHeight() < screenHeight * 0.85;
+                boolean wellInside =
+                    r.getY() > screenHeight * 0.12 &&
+                    r.getY() + r.getHeight() < screenHeight * 0.85;
                 if (wellInside || (lastY != null && lastY == r.getY())) {
                     return found.get(0);
                 }
@@ -131,6 +148,8 @@ public abstract class BasePage {
         if (!last.isEmpty() && last.get(0).isDisplayed()) {
             return last.get(0);
         }
-        throw new TimeoutException("Element '" + automationId + "' not found after " + maxSwipes + " swipes");
+        throw new TimeoutException(
+            "Element '" + automationId + "' not found after " + maxSwipes + " swipes"
+        );
     }
 }

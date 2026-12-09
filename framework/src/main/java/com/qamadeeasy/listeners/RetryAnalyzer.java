@@ -6,7 +6,7 @@ import org.testng.ITestResult;
 
 /**
  * Re-runs a failed test up to "retry.count" times (set in config.properties).
- * Use it to absorb rare device hiccups, not to hide real bugs: keep the count low.
+ * Use it to absorb rare device hiccups, not to hide actual bugs: keep the count low.
  */
 public class RetryAnalyzer implements IRetryAnalyzer {
 

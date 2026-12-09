@@ -1,7 +1,32 @@
 [
-  { "case": "wrong password", "username": "qauser", "password": "wrong123", "expectedError": "Invalid username or password" },
-  { "case": "unknown user", "username": "nobody", "password": "Pass@123", "expectedError": "Invalid username or password" },
-  { "case": "empty username", "username": "", "password": "Pass@123", "expectedError": "Username is required" },
-  { "case": "empty password", "username": "qauser", "password": "", "expectedError": "Password is required" },
-  { "case": "both empty", "username": "", "password": "", "expectedError": "Username and password are required" }
+  {
+    "case": "wrong password",
+    "username": "qauser",
+    "password": "wrong123",
+    "expectedError": "Invalid username or password"
+  },
+  {
+    "case": "unknown user",
+    "username": "nobody",
+    "password": "Pass@123",
+    "expectedError": "Invalid username or password"
+  },
+  {
+    "case": "empty username",
+    "username": "",
+    "password": "Pass@123",
+    "expectedError": "Username is required"
+  },
+  {
+    "case": "empty password",
+    "username": "qauser",
+    "password": "",
+    "expectedError": "Password is required"
+  },
+  {
+    "case": "both empty",
+    "username": "",
+    "password": "",
+    "expectedError": "Username and password are required"
+  }
 ]

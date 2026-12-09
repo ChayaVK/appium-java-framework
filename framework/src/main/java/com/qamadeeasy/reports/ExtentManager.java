@@ -5,18 +5,22 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.qamadeeasy.config.ConfigReader;
 
-/** Creates the HTML report (reports/ExtentReport.html) and keeps one report entry per test thread. */
+/**
+ * Creates the HTML report (reports/ExtentReport.html) and keeps one report entry per test
+ * thread.
+ */
 public final class ExtentManager {
 
     private static ExtentReports extent;
     private static final ThreadLocal<ExtentTest> TEST = new ThreadLocal<>();
 
-    private ExtentManager() {
-    }
+    private ExtentManager() {}
 
     public static synchronized ExtentReports getExtent() {
         if (extent == null) {
-            ExtentSparkReporter spark = new ExtentSparkReporter("reports/ExtentReport.html");
+            ExtentSparkReporter spark = new ExtentSparkReporter(
+                "reports/ExtentReport.html"
+            );
             spark.config().setDocumentTitle("QAMadeEasy Appium Report");
             spark.config().setReportName("QAMadeEasy Shop - Mobile Tests");
             extent = new ExtentReports();

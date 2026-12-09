@@ -1,5 +1,6 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- Smoke: the few most important tests, for a quick check. Run with: mvn test -Dsuite=smoke.xml -->
+<!-- Smoke: the few most important tests, for a quick check.
+     Run with: mvn test -Dsuite=smoke.xml -->
 <suite name="QAMadeEasy Smoke" verbose="1">
     <listeners>
         <listener class-name="com.qamadeeasy.listeners.TestListener"/>

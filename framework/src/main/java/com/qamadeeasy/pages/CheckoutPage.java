@@ -37,7 +37,12 @@ public class CheckoutPage extends BasePage {
     }
 
     /** Fills all four fields; empty values are skipped, so validation can be tested. */
-    public CheckoutPage fillDetails(String name, String phone, String address, String pincode) {
+    public CheckoutPage fillDetails(
+        String name,
+        String phone,
+        String address,
+        String pincode
+    ) {
         if (!name.isEmpty()) enterName(name);
         if (!phone.isEmpty()) enterPhone(phone);
         if (!address.isEmpty()) enterAddress(address);

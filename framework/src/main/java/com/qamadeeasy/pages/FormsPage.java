@@ -1,12 +1,11 @@
 package com.qamadeeasy.pages;
 
 import com.qamadeeasy.config.ConfigReader;
+import java.time.Duration;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 /** Text box, switch, checkbox, dropdown and a delayed message for wait practice. */
 public class FormsPage extends BasePage {
@@ -44,7 +43,9 @@ public class FormsPage extends BasePage {
 
     private boolean stateChangedFrom(boolean before) {
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> isNotificationsOn() != before);
+            new WebDriverWait(driver, Duration.ofSeconds(3)).until(
+                d -> isNotificationsOn() != before
+            );
             return true;
         } catch (TimeoutException e) {
             return false;
@@ -54,9 +55,9 @@ public class FormsPage extends BasePage {
     /**
      * Reads the switch state.
      * Android: from the element itself, in the "checked" attribute ("true"/"false").
-     * iOS: a native switch reports "1"/"0" in its "value" attribute, but in this React Native app
-     * that value is not refreshed after a tap (it stays "0"). So on iOS we check the status text
-     * the app shows under the switch, which is what the user sees anyway.
+     * iOS: a native switch reports "1"/"0" in its "value" attribute, but in this React
+     * Native app that value is not refreshed after a tap (it stays "0"). So on iOS we check
+     * the status text the app shows under the switch, which is what the user sees anyway.
      */
     public boolean isNotificationsOn() {
         if (ConfigReader.isAndroid()) {
@@ -105,10 +106,14 @@ public class FormsPage extends BasePage {
         return this;
     }
 
-    /** Explicit wait: waits up to 10 seconds for the message that appears after about 3 seconds. */
+    /**
+     * Explicit wait: waits up to 10 seconds for the message that appears after about 3
+     * seconds.
+     */
     public String waitForLoadedMessage() {
-        WebElement message = new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(id(LOADED_MESSAGE)));
+        WebElement message = new WebDriverWait(driver, Duration.ofSeconds(10)).until(
+            ExpectedConditions.visibilityOfElementLocated(id(LOADED_MESSAGE))
+        );
         return message.getText();
     }
 }

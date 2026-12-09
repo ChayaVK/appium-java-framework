@@ -8,6 +8,7 @@ import com.qamadeeasy.pages.ProductsPage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.InteractsWithApps;
 import io.appium.java_client.remote.SupportsContextSwitching;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -18,25 +19,29 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
-import java.util.List;
-
 /**
  * Every test class extends this class.
  * - Before the class: start one Appium session (opens the app on the device).
- * - Before each test: restart the app, so every test starts from the login screen with an empty cart.
+ * - Before each test: restart the app, so every test starts from the login screen
+ *   with an empty cart.
  * - After the class: end the session.
  */
 public abstract class BaseTest {
 
     /**
-     * The optional parameters come from testng.xml in a parallel run, where each <test> block
-     * names its own device. In a normal run they are empty and config.properties is used.
+     * The optional parameters come from testng.xml in a parallel run, where each <test>
+     * block names its own device. In a normal run they are empty and config.properties is
+     * used.
      */
     @BeforeClass(alwaysRun = true)
-    @Parameters({"platform", "deviceName", "udid", "systemPort", "wdaLocalPort"})
-    public void startSession(@Optional("") String platform, @Optional("") String deviceName,
-                             @Optional("") String udid, @Optional("") String systemPort,
-                             @Optional("") String wdaLocalPort) {
+    @Parameters({ "platform", "deviceName", "udid", "systemPort", "wdaLocalPort" })
+    public void startSession(
+        @Optional("") String platform,
+        @Optional("") String deviceName,
+        @Optional("") String udid,
+        @Optional("") String systemPort,
+        @Optional("") String wdaLocalPort
+    ) {
         ConfigReader.setForThisThread("platform", platform);
         String p = ConfigReader.platform();
         ConfigReader.setForThisThread(p + ".deviceName", deviceName);
@@ -52,12 +57,16 @@ public abstract class BaseTest {
     public void restartApp() {
         AppiumDriver driver = DriverManager.getDriver();
         // Close any web view context left by an earlier test, then restart the app
-        if (driver instanceof SupportsContextSwitching ctx
-                && !"NATIVE_APP".equals(ctx.getContext())) {
+        if (
+            driver instanceof SupportsContextSwitching ctx &&
+            !"NATIVE_APP".equals(ctx.getContext())
+        ) {
             ctx.context("NATIVE_APP");
         }
         closeSystemPopups();
-        String appId = ConfigReader.isAndroid() ? ConfigReader.get("android.appPackage") : ConfigReader.get("ios.bundleId");
+        String appId = ConfigReader.isAndroid()
+            ? ConfigReader.get("android.appPackage")
+            : ConfigReader.get("ios.bundleId");
         ((InteractsWithApps) driver).terminateApp(appId);
         ((InteractsWithApps) driver).activateApp(appId);
     }
@@ -65,7 +74,8 @@ public abstract class BaseTest {
     /**
      * Android sometimes shows a system pop-up such as "Pixel Launcher isn't responding",
      * especially on slow emulators. It covers the app, so every locator fails.
-     * If one is open, tap its "Wait" button. findElements returns an empty list (no error) when there is none.
+     * If one is open, tap its "Wait" button. findElements returns an empty list (no error)
+     * when there is none.
      */
     protected void closeSystemPopups() {
         if (!ConfigReader.isAndroid()) {
@@ -73,7 +83,9 @@ public abstract class BaseTest {
         }
         AppiumDriver driver = DriverManager.getDriver();
         for (int i = 0; i < 3; i++) {
-            List<WebElement> waitButtons = driver.findElements(By.id("android:id/aerr_wait"));
+            List<WebElement> waitButtons = driver.findElements(
+                By.id("android:id/aerr_wait")
+            );
             if (waitButtons.isEmpty()) {
                 return;
             }
@@ -90,7 +102,10 @@ public abstract class BaseTest {
     protected ProductsPage loginAsQaUser() {
         LoginPage login = new LoginPage();
         Assert.assertTrue(login.isOpen(), "Login screen did not open");
-        ProductsPage products = login.loginAs(ConfigReader.get("app.username"), ConfigReader.get("app.password"));
+        ProductsPage products = login.loginAs(
+            ConfigReader.get("app.username"),
+            ConfigReader.get("app.password")
+        );
         Assert.assertTrue(products.isOpen(), "Products screen did not open after login");
         return products;
     }

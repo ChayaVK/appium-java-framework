@@ -1,7 +1,6 @@
 package com.qamadeeasy.pages;
 
 import com.qamadeeasy.utils.Gestures;
-
 import java.time.Duration;
 
 /** Swipe, drag and drop, long press and double tap. */
@@ -53,7 +52,10 @@ public class GesturesPage extends BasePage {
         return text(DOUBLE_TAP_RESULT);
     }
 
-    /** Waits until a result label shows the expected text (gestures update the screen after the finger lifts). */
+    /**
+     * Waits until a result label shows the expected text (gestures update the screen after
+     * the finger lifts).
+     */
     public GesturesPage waitForResult(String resultId, String expected) {
         waitForText(resultId, expected);
         return this;

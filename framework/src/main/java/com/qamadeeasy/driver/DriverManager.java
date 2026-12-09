@@ -4,19 +4,21 @@ import io.appium.java_client.AppiumDriver;
 
 /**
  * Holds one driver per test thread.
- * ThreadLocal means two tests running in parallel each get their own driver and never share one.
+ * ThreadLocal means two tests running in parallel each get their own driver and never share
+ * one.
  */
 public final class DriverManager {
 
     private static final ThreadLocal<AppiumDriver> DRIVER = new ThreadLocal<>();
 
-    private DriverManager() {
-    }
+    private DriverManager() {}
 
     public static AppiumDriver getDriver() {
         AppiumDriver driver = DRIVER.get();
         if (driver == null) {
-            throw new IllegalStateException("No driver for this thread. Was the session started in BaseTest?");
+            throw new IllegalStateException(
+                "No driver for this thread. Was the session started in BaseTest?"
+            );
         }
         return driver;
     }

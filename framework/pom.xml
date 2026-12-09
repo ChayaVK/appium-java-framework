@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.qamadeeasy</groupId>
@@ -18,13 +19,14 @@
         <extent.version>5.1.2</extent.version>
         <jackson.version>2.18.2</jackson.version>
         <log4j.version>2.24.3</log4j.version>
-        <!-- Which TestNG suite to run. Change it on the command line: mvn test -Dsuite=smoke.xml -->
+        <!-- Which TestNG suite to run. Change it on the command line: mvn test
+             -Dsuite=smoke.xml -->
         <suite>regression.xml</suite>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- Pin one Selenium version so every machine resolves exactly the same jars -->
+            <!-- Pin one Selenium version so every machine gets the same jars -->
             <dependency>
                 <groupId>org.seleniumhq.selenium</groupId>
                 <artifactId>selenium-api</artifactId>
@@ -68,7 +70,8 @@
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
-        <!-- Log4j 2: logging, plus a bridge so the Appium client's logs go to the same place -->
+        <!-- Log4j 2: logging, plus a bridge so the Appium client's logs go to the same
+             place -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
