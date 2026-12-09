@@ -73,8 +73,8 @@ jobs:
       - name: Print the log file and report for the learning guide
         if: always()
         run: |
-          echo "===OUT fw-android-logfile"; cat logs/test-run.log 2>/dev/null; echo "===END fw-android-logfile"
-          echo "===OUT fw-android-extent"; cat reports/ExtentReport.html 2>/dev/null; echo "===END fw-android-extent"
+          echo "===OUT fw-android-logfile"; cat logs/test-run.log 2>/dev/null || true; echo "===END fw-android-logfile"
+          echo "===OUT fw-android-extent"; cat reports/ExtentReport.html 2>/dev/null || true; echo "===END fw-android-extent"
           ls -la screenshots 2>/dev/null || true
       - name: Upload report, screenshots and logs
         if: always()
@@ -147,8 +147,8 @@ jobs:
       - name: Print the log file and report for the learning guide
         if: always()
         run: |
-          echo "===OUT fw-ios-logfile"; cat logs/test-run.log 2>/dev/null; echo "===END fw-ios-logfile"
-          echo "===OUT fw-ios-extent"; cat reports/ExtentReport.html 2>/dev/null; echo "===END fw-ios-extent"
+          echo "===OUT fw-ios-logfile"; cat logs/test-run.log 2>/dev/null || true; echo "===END fw-ios-logfile"
+          echo "===OUT fw-ios-extent"; cat reports/ExtentReport.html 2>/dev/null || true; echo "===END fw-ios-extent"
           ls -la screenshots 2>/dev/null || true
       - name: Upload report, screenshots and logs
         if: always()
