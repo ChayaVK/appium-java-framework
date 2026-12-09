@@ -7,6 +7,6 @@ CP="target/test-classes:$(cat cp.txt)"
 for cls in "$@"; do
   name=${cls##*.}
   echo "===OUT $name"
-  T=""; command -v timeout >/dev/null && T="timeout 600"; $T java -cp "$CP" "$cls" 2>&1 | grep -vE '^SLF4J|^WARNING: (Unable|A terminally)|^[A-Z][a-z]{2} [0-9]{2}, [0-9]{4}|^INFO: '
+  T=""; command -v timeout >/dev/null && T="timeout 600"; $T java -cp "$CP" "$cls" 2>&1 | grep -vE '^SLF4J|^WARNING: (Unable|A terminally)|^[A-Z][a-z]{2} [0-9]{2}, [0-9]{4}|^INFO: |^ERROR +\| '
   echo "===END $name rc=${PIPESTATUS[0]}"
 done

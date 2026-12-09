@@ -11,7 +11,7 @@ echo "===OUT adb-devices"; adb devices; echo "===END adb-devices"
 echo "===OUT doctor"; appium driver doctor uiautomator2 2>&1 | strip; echo "===END doctor"
 echo "===OUT adb-install"; adb install guide/appium-basics/apps/QAMadeEasyShop.apk; echo "===END adb-install"
 echo "===OUT pm-list"; adb shell pm list packages | grep qamadeeasy; echo "===END pm-list"
-appium --log appium.log > /dev/null 2>&1 &
+appium --allow-insecure="uiautomator2:chromedriver_autodownload" --log appium.log > /dev/null 2>&1 &
 sleep 8
 echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "===END server-status"
 ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstAndroidScript com.qamadeeasy.appium.ch03.SafeScript \

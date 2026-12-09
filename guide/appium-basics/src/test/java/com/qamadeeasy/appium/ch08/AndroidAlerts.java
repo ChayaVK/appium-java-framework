@@ -5,6 +5,7 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -66,13 +67,16 @@ public class AndroidAlerts {
 
             // 4. An alert is made of ordinary Android elements too
             tap("confirm_alert_button");
-            String title = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    AppiumBy.id("android:id/alertTitle"))).getText();
-            String message =
-                    driver.findElement(AppiumBy.id("android:id/message")).getText();
-            System.out.println("4. Title: " + title + " | " + message);
-            driver.findElement(AppiumBy.id("android:id/button2")).click(); // left button
-            System.out.println("   After tapping button2: " + result());
+            WebElement title = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    AppiumBy.xpath("//*[contains(@resource-id, 'alertTitle')]")));
+            System.out.println("4. " + title.getAttribute("resource-id") + ": "
+                    + title.getText());
+            WebElement cancel = driver.findElement(
+                    AppiumBy.xpath("//*[contains(@resource-id, 'button2')]"));
+            System.out.println("   " + cancel.getAttribute("resource-id") + ": "
+                    + cancel.getText());
+            cancel.click();
+            System.out.println("   After tapping it: " + result());
         } finally {
             driver.quit();
         }
