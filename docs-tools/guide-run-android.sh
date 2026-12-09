@@ -3,7 +3,7 @@
 # so the learning guide can quote it from the job log. Run from the framework folder.
 SUITE=${1:-regression.xml}
 echo "===OUT fw-android-${SUITE%.xml}"
-echo "\$ mvn test -Dplatform=android -Dsuite=$SUITE"
+echo "\$ mvn test -Dplatform=android -Dsuite=$SUITE ${*:3}"
 ./ci/run-android-tests.sh "$@"
 STATUS=$?
 echo "===END fw-android-${SUITE%.xml}"

@@ -19,12 +19,17 @@ on:
       suite:
         description: 'TestNG suite file'
         type: choice
-        options: [regression.xml, smoke.xml, parallel.xml, demo.xml]
+        options: [regression.xml, smoke.xml, parallel.xml, cucumber.xml, demo.xml]
         default: regression.xml
       debug:
         description: 'Print page source, device log and Appium log when tests fail'
         type: boolean
         default: false
+      options:
+        description: 'More Maven options, such as -Dcucumber.filter.tags=@smoke'
+        type: string
+        default: ''
+
 # #endregion
 
 jobs:
@@ -78,6 +83,7 @@ jobs:
           script: >-
             ./ci/run-android-tests.sh
             ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
+            ${{ inputs.options }}
       # #endregion
       # #region android-upload
       - name: Upload report, screenshots and logs
@@ -146,7 +152,7 @@ jobs:
           SUITE=${{ inputs.suite || 'regression.xml' }}
           set +e
           mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=$SUITE \
-            -Dprint.pagesource=${{ inputs.debug || 'false' }}
+            -Dprint.pagesource=${{ inputs.debug || 'false' }} ${{ inputs.options }}
           STATUS=$?
           exit $STATUS
       - name: Show web view lines from the Appium log (debug runs only)

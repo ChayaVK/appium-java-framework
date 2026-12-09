@@ -19,6 +19,7 @@
         <extent.version>5.1.2</extent.version>
         <jackson.version>2.18.2</jackson.version>
         <log4j.version>2.24.3</log4j.version>
+        <cucumber.version>7.34.9</cucumber.version>
         <!-- Which TestNG suite to run. Change it on the command line:
              mvn test -Dsuite=smoke.xml -->
         <suite>regression.xml</suite>
@@ -82,6 +83,28 @@
             <artifactId>log4j-slf4j2-impl</artifactId>
             <version>${log4j.version}</version>
         </dependency>
+        <!-- #region cucumber -->
+        <!-- Cucumber (Part 6): plain-English scenarios, run by TestNG,
+             with PicoContainer to share one TestContext between step classes -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- #endregion -->
     </dependencies>
 
     <build>

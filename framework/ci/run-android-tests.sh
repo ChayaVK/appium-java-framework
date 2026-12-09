@@ -1,8 +1,10 @@
 #!/bin/bash
 # Used by GitHub Actions inside the emulator step: start Appium, run the tests, keep logs.
-# Arguments: <suite file> <debug true|false>
+# Arguments: <suite file> <debug true|false> [more Maven options]
 SUITE=${1:-regression.xml}
 DEBUG=${2:-false}
+shift $(( $# < 2 ? $# : 2 ))
+MORE="$*"
 # Emulators in CI are slow, and Android sometimes shows "<app> isn't responding" pop-ups.
 # Hide those system error pop-ups and close any already open, so they cannot cover the app.
 adb wait-for-device
@@ -32,7 +34,7 @@ fi
 appium --log appium.log --allow-insecure uiautomator2:chromedriver_autodownload \
   > /dev/null 2>&1 &
 sleep 8
-mvn -B test -Dplatform=android -Dsuite="$SUITE" -Dprint.pagesource="$DEBUG"
+mvn -B test -Dplatform=android -Dsuite="$SUITE" -Dprint.pagesource="$DEBUG" $MORE
 STATUS=$?
 if [ "$DEBUG" = "true" ]; then
   echo "----- device log (app and React Native lines) -----"

@@ -18,12 +18,17 @@ on:
       suite:
         description: 'TestNG suite file'
         type: choice
-        options: [regression.xml, smoke.xml, parallel.xml, demo.xml]
+        options: [regression.xml, smoke.xml, parallel.xml, cucumber.xml, demo.xml]
         default: regression.xml
       debug:
         description: 'Print page source, device log and Appium log when tests fail'
         type: boolean
         default: false
+      options:
+        description: 'More Maven options, such as -Dcucumber.filter.tags=@smoke'
+        type: string
+        default: ''
+
 # #endregion
 
 jobs:
@@ -82,6 +87,7 @@ jobs:
           script: >-
             ../docs-tools/guide-run-android.sh
             ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
+            ${{ inputs.options }}
       # #endregion
       # #region guide-android
       - name: Print the log file and report for the learning guide
@@ -166,7 +172,7 @@ jobs:
           echo "\$ mvn test -Dplatform=ios -Dsuite=$SUITE"
           set +e
           mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=$SUITE \
-            -Dprint.pagesource=${{ inputs.debug || 'false' }}
+            -Dprint.pagesource=${{ inputs.debug || 'false' }} ${{ inputs.options }}
           STATUS=$?
           echo "===END fw-ios-${SUITE%.xml}"
           exit $STATUS
