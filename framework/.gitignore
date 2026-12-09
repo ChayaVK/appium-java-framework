@@ -1,14 +1,16 @@
 # Build output
-target/
-# Results of a run (created again on every run)
-reports/
-screenshots/
-logs/
-appium.log
+/target/
+# Results of a run (created again on every run).
+# The leading / means "only at the top of the project", so the reports
+# package in src/main/java is not ignored.
+/reports/
+/screenshots/
+/logs/
+/appium.log
 # The practice app files are copied or downloaded, not committed
-apps/*.apk
-apps/*.app
-apps/*.zip
+/apps/*.apk
+/apps/*.app
+/apps/*.zip
 # Personal IDE settings
 .idea/
 *.iml
