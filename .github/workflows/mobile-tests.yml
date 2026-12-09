@@ -1,8 +1,13 @@
 # Runs the Appium tests on an Android emulator and an iPhone simulator.
 # The practice app is downloaded from the "app-latest" release (see build-app.yml).
+# #region events
 name: Mobile tests
 
 on:
+  push:
+    paths:
+      - 'framework/**'
+      - '.github/workflows/mobile-tests.yml'
   workflow_dispatch:
     inputs:
       platform:
@@ -19,14 +24,14 @@ on:
         description: 'Print page source, device log and Appium log when tests fail'
         type: boolean
         default: false
-  push:
-    paths:
-      - 'framework/**'
-      - '.github/workflows/mobile-tests.yml'
+# #endregion
 
 jobs:
+  # #region android
   android:
-    if: github.event_name == 'push' || inputs.platform == 'both' || inputs.platform == 'android'
+    if: >-
+      github.event_name == 'push' ||
+      inputs.platform == 'both' || inputs.platform == 'android'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
@@ -50,13 +55,16 @@ jobs:
       - name: Download the practice app
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download app-latest --pattern 'QAMadeEasyShop.apk' --dir apps --clobber
+        run: |
+          gh release download app-latest --pattern 'QAMadeEasyShop.apk' \
+            --dir apps --clobber
       - name: Compile the tests
         run: mvn -B -q test-compile
       - name: Enable KVM (hardware acceleration for the emulator)
         working-directory: .
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Start the emulator and run the tests
@@ -67,15 +75,26 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -read-only
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio
+            -no-boot-anim -no-snapshot -read-only
           working-directory: framework
-          script: ./ci/run-android-tests.sh ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
+          script: >-
+            ./ci/run-android-tests.sh
+            ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
+      # #endregion
+      # #region guide-android
       - name: Print the log file and report for the learning guide
         if: always()
         run: |
-          echo "===OUT fw-android-logfile"; cat logs/test-run.log 2>/dev/null || true; echo "===END fw-android-logfile"
-          echo "===OUT fw-android-extent"; cat reports/ExtentReport.html 2>/dev/null || true; echo "===END fw-android-extent"
-          ls -la screenshots 2>/dev/null || true
+          echo "===OUT fw-android-logfile"
+          cat logs/test-run.log 2>/dev/null || true
+          echo "===END fw-android-logfile"
+          echo "===OUT fw-android-extent"
+          cat reports/ExtentReport.html 2>/dev/null || true
+          echo "===END fw-android-extent"
+      # #endregion
+      # #region android-upload
       - name: Upload report, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,10 +106,15 @@ jobs:
             framework/logs/
             framework/appium.log
             framework/target/surefire-reports/
+  # #endregion
 
+  # #region ios
   ios:
-    # iOS runs only when started by hand (Actions tab > Mobile tests > Run workflow), because macOS minutes cost more
-    if: github.event_name == 'workflow_dispatch' && (inputs.platform == 'both' || inputs.platform == 'ios')
+    # iOS runs only when started by hand (Actions tab > Mobile tests > Run workflow),
+    # because macOS minutes cost more
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (inputs.platform == 'both' || inputs.platform == 'ios')
     runs-on: macos-15
     timeout-minutes: 75
     defaults:
@@ -115,18 +139,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download app-latest --pattern 'QAMadeEasyShop.app.zip' --dir apps --clobber
+          gh release download app-latest --pattern 'QAMadeEasyShop.app.zip' \
+            --dir apps --clobber
           cd apps && ditto -x -k QAMadeEasyShop.app.zip . && ls
       - name: Boot the iPhone simulator
         run: |
           xcrun simctl list devices available | grep -i "iPhone 16 (" | head -3
-          UDID=$(xcrun simctl list devices available | grep -m1 "iPhone 16 (" | grep -oE '[0-9A-F-]{36}')
+          UDID=$(xcrun simctl list devices available | grep -m1 "iPhone 16 (" \
+            | grep -oE '[0-9A-F-]{36}')
           echo "Using simulator $UDID"
           echo "IOS_UDID=$UDID" >> $GITHUB_ENV
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
       - name: Build WebDriverAgent once (saves time when the session starts)
-        run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          appium driver run xcuitest build-wda -- --sdk=$SDK --name="iPhone 16" || true
       - name: Compile the tests
         run: mvn -B -q test-compile
       - name: Run the tests
@@ -137,19 +165,29 @@ jobs:
           echo "===OUT fw-ios-${SUITE%.xml}"
           echo "\$ mvn test -Dplatform=ios -Dsuite=$SUITE"
           set +e
-          mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=$SUITE -Dprint.pagesource=${{ inputs.debug || 'false' }}
+          mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=$SUITE \
+            -Dprint.pagesource=${{ inputs.debug || 'false' }}
           STATUS=$?
           echo "===END fw-ios-${SUITE%.xml}"
           exit $STATUS
       - name: Show web view lines from the Appium log (debug runs only)
         if: failure() && inputs.debug
-        run: grep -i -E "webview|context|remote debugger|inspector" appium.log | tail -80 || true
+        run: |
+          grep -i -E "webview|context|remote debugger|inspector" appium.log \
+            | tail -80 || true
+      # #endregion
+      # #region guide-ios
       - name: Print the log file and report for the learning guide
         if: always()
         run: |
-          echo "===OUT fw-ios-logfile"; cat logs/test-run.log 2>/dev/null || true; echo "===END fw-ios-logfile"
-          echo "===OUT fw-ios-extent"; cat reports/ExtentReport.html 2>/dev/null || true; echo "===END fw-ios-extent"
-          ls -la screenshots 2>/dev/null || true
+          echo "===OUT fw-ios-logfile"
+          cat logs/test-run.log 2>/dev/null || true
+          echo "===END fw-ios-logfile"
+          echo "===OUT fw-ios-extent"
+          cat reports/ExtentReport.html 2>/dev/null || true
+          echo "===END fw-ios-extent"
+      # #endregion
+      # #region ios-upload
       - name: Upload report, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -161,3 +199,4 @@ jobs:
             framework/logs/
             framework/appium.log
             framework/target/surefire-reports/
+  # #endregion
