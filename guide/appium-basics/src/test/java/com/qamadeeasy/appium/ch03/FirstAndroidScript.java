@@ -23,11 +23,11 @@ public class FirstAndroidScript {
         // 3. Type the username and password, then tap Login
         driver.findElement(AppiumBy.accessibilityId("username_input")).sendKeys("qauser");
         driver.findElement(AppiumBy.accessibilityId("password_input")).sendKeys("Pass@123");
-        driver.hideKeyboard();   // close the on-screen keyboard so it doesn't cover the Login button
+        driver.hideKeyboard();   // close the keyboard so it doesn't cover Login
         driver.findElement(AppiumBy.accessibilityId("login_button")).click();
 
         // 4. Check where we landed
-        Thread.sleep(3000);   // a fixed pause for now; Chapter 7 replaces it with a proper wait
+        Thread.sleep(3000);   // a fixed pause for now; Chapter 7 shows a better way
         WebElement count = driver.findElement(AppiumBy.accessibilityId("product_count"));
         System.out.println("Products screen says: " + count.getText());
         if (count.getText().equals("Showing 10 products")) {

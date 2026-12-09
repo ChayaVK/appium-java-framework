@@ -18,12 +18,13 @@ public class SafeScript {
             driver.findElement(AppiumBy.accessibilityId("username_input")).sendKeys("qauser");
             driver.findElement(AppiumBy.accessibilityId("password_input")).sendKeys("Pass@123");
             driver.hideKeyboard();
-            driver.findElement(AppiumBy.accessibilityId("login_buton")).click();    // a typo in the ID!
+            // a typo in the ID: login_buton instead of login_button
+            driver.findElement(AppiumBy.accessibilityId("login_buton")).click();
             System.out.println("Logged in");
         } catch (Exception e) {
             System.out.println("Step failed: " + e.getClass().getSimpleName());
         } finally {
-            driver.quit();                                                         // runs no matter what
+            driver.quit();   // runs no matter what
             System.out.println("Session ended");
         }
     }
