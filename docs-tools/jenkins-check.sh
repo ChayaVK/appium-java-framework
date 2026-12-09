@@ -3,7 +3,9 @@
 set -x
 REPO=$(cd .. && pwd)
 # Jenkins checks out branch main from a local Git repository; the CI checkout is shallow, so make a plain copy
-rm -rf $HOME/src && cp -r "$REPO" $HOME/src && rm -rf $HOME/src/.git
+# The framework folder becomes the repository root, as in the learning package's zip,
+# so this checks the framework's own Jenkinsfile (framework/Jenkinsfile)
+rm -rf $HOME/src && cp -r "$REPO/framework" $HOME/src && rm -rf $HOME/src/.git
 git -C $HOME/src init -q -b main && git -C $HOME/src add -A && git -C $HOME/src -c user.email=ci@example.com -c user.name=ci commit -qm "source"
 SRC=$HOME/src
 JH=$HOME/jenkins_home; mkdir -p $JH/init.groovy.d
@@ -40,5 +42,15 @@ done
 echo "JENKINS BUILD RESULT: $R"
 curl -s http://localhost:8080/job/appium-tests/1/consoleText > jenkins-console.txt
 grep -v "^\s*$" jenkins-console.txt | grep -v "Download" | tail -150
+set +x
+echo "===OUT jenkins-console"; cat jenkins-console.txt; echo "===END jenkins-console"
+# Screenshots of Jenkins pages for the learning guide
+for page in "job/appium-tests/" "job/appium-tests/1/" "job/appium-tests/1/testReport/"; do
+  name=$(echo "$page" | tr '/' '-' | sed 's/-$//')
+  google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+    --window-size=1400,900 --screenshot=$HOME/shot.png "http://localhost:8080/$page" 2>/dev/null
+  echo "===OUT png-jenkins-$name"; base64 < $HOME/shot.png | tr -d '\n'; echo; echo "===END png-jenkins"
+done
+set -x
 curl -s "http://localhost:8080/job/appium-tests/1/testReport/api/json?tree=passCount,failCount,skipCount"; echo
 tail -30 $HOME/jenkins.log
