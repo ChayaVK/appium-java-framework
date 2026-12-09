@@ -15,4 +15,10 @@ for run in "$@"; do
   cp target/surefire-reports/emailable-report.html "../testng-reports/$key.html" 2>/dev/null
   cp screenshots/*.png ../testng-reports/ 2>/dev/null
   echo "===END p3-$key rc=$rc"
+  # also print the HTML report and any screenshots into the log, so the guide can show them
+  echo "===OUT html-$key"; cat target/surefire-reports/emailable-report.html 2>/dev/null; echo "===END html-$key"
+  for png in screenshots/*.png; do
+    [ -f "$png" ] && { echo "===OUT png-$key-$(basename "$png" .png)"; base64 < "$png" | tr -d '\n'; echo; echo "===END png-$key"; }
+  done
+  rm -rf screenshots
 done
