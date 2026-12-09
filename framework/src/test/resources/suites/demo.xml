@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- A test that fails on purpose, to see a failure in the report.
+     Run with: mvn test -Dsuite=demo.xml -->
+<suite name="QAMadeEasy Report Demo" verbose="1">
+    <listeners>
+        <listener class-name="com.qamadeeasy.listeners.TestListener"/>
+    </listeners>
+    <test name="Report demo">
+        <classes>
+            <class name="com.qamadeeasy.tests.demo.ReportDemoTests"/>
+        </classes>
+    </test>
+</suite>
