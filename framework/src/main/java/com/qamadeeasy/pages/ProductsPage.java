@@ -3,6 +3,7 @@ package com.qamadeeasy.pages;
 /** The product list: search, sort, add to cart and open the cart or menu. */
 public class ProductsPage extends BasePage {
 
+    // #region top
     private static final String TITLE = "screen_title";
     private static final String SEARCH = "search_input";
     private static final String COUNT = "product_count";
@@ -43,6 +44,7 @@ public class ProductsPage extends BasePage {
     public String sortLabel() {
         return text(SORT_LABEL);
     }
+    // #endregion
 
     public String productName(int productId) {
         return text(PRODUCT_NAME_PREFIX + productId);
@@ -57,6 +59,7 @@ public class ProductsPage extends BasePage {
         return find(PRODUCT_PRICE_PREFIX + productId).getLocation().getY();
     }
 
+    // #region cart
     public ProductsPage addToCart(int productId) {
         scrollTo(ADD_TO_CART_PREFIX + productId, 6);
         tap(ADD_TO_CART_PREFIX + productId);
@@ -95,4 +98,5 @@ public class ProductsPage extends BasePage {
         tap(MENU);
         return new MenuPage();
     }
+    // #endregion
 }

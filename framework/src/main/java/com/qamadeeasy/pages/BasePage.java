@@ -2,6 +2,7 @@ package com.qamadeeasy.pages;
 
 import com.qamadeeasy.config.ConfigReader;
 import com.qamadeeasy.driver.DriverManager;
+import com.qamadeeasy.reports.ExtentManager;
 import com.qamadeeasy.utils.Gestures;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
@@ -9,6 +10,8 @@ import io.appium.java_client.HasOnScreenKeyboard;
 import io.appium.java_client.HidesKeyboard;
 import java.time.Duration;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.TimeoutException;
@@ -22,6 +25,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * AppiumBy.accessibilityId("..."), which works the same way on Android and iOS.
  */
 public abstract class BasePage {
+
+    // #region core
+    private static final Logger LOG = LogManager.getLogger(BasePage.class);
 
     protected final AppiumDriver driver;
     protected final WebDriverWait wait;
@@ -48,12 +54,22 @@ public abstract class BasePage {
         return find(id(automationId));
     }
 
+    /** Writes one step to the log file and the HTML report. */
+    protected void step(String message) {
+        LOG.info(message);
+        ExtentManager.step(message);
+    }
+
     protected void tap(String automationId) {
+        step("Tap " + automationId);
         wait.until(ExpectedConditions.elementToBeClickable(id(automationId))).click();
     }
 
     /** Clears a text box, types the text and closes the keyboard. */
     protected void type(String automationId, String text) {
+        // Never write a password into a log or a report
+        String shown = automationId.contains("password") ? "********" : text;
+        step("Type '" + shown + "' into " + automationId);
         WebElement box = find(automationId);
         box.clear();
         box.sendKeys(text);
@@ -63,7 +79,9 @@ public abstract class BasePage {
     protected String text(String automationId) {
         return find(automationId).getText();
     }
+    // #endregion
 
+    // #region checks
     /** True if the element appears within the given number of seconds. */
     protected boolean isVisible(String automationId, int seconds) {
         try {
@@ -84,7 +102,9 @@ public abstract class BasePage {
     protected void waitForText(String automationId, String expected) {
         wait.until(ExpectedConditions.textToBe(id(automationId), expected));
     }
+    // #endregion
 
+    // #region keyboard
     /** Closes the on-screen keyboard if it is open. */
     public void hideKeyboard() {
         if (!(driver instanceof HasOnScreenKeyboard keyboard)) {
@@ -119,7 +139,9 @@ public abstract class BasePage {
             // the next scroll usually closes it
         }
     }
+    // #endregion
 
+    // #region scroll
     /**
      * Scrolls down until the element is well inside the screen, at most maxSwipes swipes.
      * Works on both platforms. "Displayed" alone is not enough: an element at the very
@@ -152,4 +174,5 @@ public abstract class BasePage {
             "Element '" + automationId + "' not found after " + maxSwipes + " swipes"
         );
     }
+    // #endregion
 }

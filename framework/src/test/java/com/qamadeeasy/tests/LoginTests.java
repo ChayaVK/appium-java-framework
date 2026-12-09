@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 
 public class LoginTests extends BaseTest {
 
+    // #region valid
     @Test(
         groups = { "smoke", "regression" },
         description = "Valid user logs in and sees the products screen"
@@ -18,7 +19,9 @@ public class LoginTests extends BaseTest {
         ProductsPage products = loginAsQaUser();
         Assert.assertEquals(products.productCountText(), "Showing 10 products");
     }
+    // #endregion
 
+    // #region data
     @DataProvider(name = "invalidLogins")
     public Object[][] invalidLogins() {
         return JsonDataReader.asDataProvider("invalid_logins.json");
@@ -39,6 +42,7 @@ public class LoginTests extends BaseTest {
             "Case: " + row.get("case")
         );
     }
+    // #endregion
 
     @Test(groups = { "regression" }, description = "Locked account cannot log in")
     public void lockedUserCannotLogIn() {

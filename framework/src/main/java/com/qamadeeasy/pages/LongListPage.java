@@ -23,6 +23,7 @@ public class LongListPage extends BasePage {
         return scrollTo(LIST_ITEM_PREFIX + number, 15).getText();
     }
 
+    // #region native
     /**
      * Platform-native scrolling, which is faster than swiping in a loop.
      * Android: UiScrollable asks UiAutomator2 to scroll the list until the row appears.
@@ -31,18 +32,12 @@ public class LongListPage extends BasePage {
     public String scrollToItemNatively(int number) {
         String rowId = LIST_ITEM_PREFIX + number;
         if (ConfigReader.isAndroid()) {
-            WebElement row = driver.findElement(
-                AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector().scrollable(true))" +
-                        ".scrollIntoView(new UiSelector().description(\"" +
-                        rowId +
-                        "\"))"
-                )
-            );
-            return row.getText();
+            String scroll = "new UiScrollable(new UiSelector().scrollable(true))"
+                + ".scrollIntoView(new UiSelector().description(\"" + rowId + "\"))";
+            return driver.findElement(AppiumBy.androidUIAutomator(scroll)).getText();
         }
-        // iOS: "mobile: scroll" scrolls the list one screen in the given direction; repeat
-        // until the row is visible.
+        // iOS: "mobile: scroll" scrolls the list one screen in the given direction;
+        // repeat until the row is visible.
         WebElement list = find(LONG_LIST);
         for (int i = 0; i < 15 && !isVisible(rowId, 1); i++) {
             driver.executeScript(
@@ -52,6 +47,7 @@ public class LongListPage extends BasePage {
         }
         return find(rowId).getText();
     }
+    // #endregion
 
     public String endOfListMessage() {
         return scrollTo(END_OF_LIST, 25).getText();

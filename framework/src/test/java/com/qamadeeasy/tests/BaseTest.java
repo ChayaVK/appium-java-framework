@@ -28,6 +28,7 @@ import org.testng.annotations.Parameters;
  */
 public abstract class BaseTest {
 
+    // #region session
     /**
      * The optional parameters come from testng.xml in a parallel run, where each
      * <test> block names its own device. In a normal run they are empty,
@@ -52,16 +53,17 @@ public abstract class BaseTest {
             DriverManager.setDriver(DriverFactory.createDriver());
         }
     }
+    // #endregion
 
+    // #region restart
     @BeforeMethod(alwaysRun = true)
     public void restartApp() {
         AppiumDriver driver = DriverManager.getDriver();
         // Close any web view context left by an earlier test, then restart the app
-        if (
-            driver instanceof SupportsContextSwitching ctx &&
-            !"NATIVE_APP".equals(ctx.getContext())
-        ) {
-            ctx.context("NATIVE_APP");
+        if (driver instanceof SupportsContextSwitching ctx) {
+            if (!"NATIVE_APP".equals(ctx.getContext())) {
+                ctx.context("NATIVE_APP");
+            }
         }
         closeSystemPopups();
         String appId = ConfigReader.isAndroid()
@@ -70,6 +72,7 @@ public abstract class BaseTest {
         ((InteractsWithApps) driver).terminateApp(appId);
         ((InteractsWithApps) driver).activateApp(appId);
     }
+    // #endregion
 
     /**
      * Android sometimes shows a system pop-up such as "Pixel Launcher isn't responding",
@@ -93,6 +96,7 @@ public abstract class BaseTest {
         }
     }
 
+    // #region helpers
     @AfterClass(alwaysRun = true)
     public void endSession() {
         DriverManager.quitDriver();
@@ -116,4 +120,5 @@ public abstract class BaseTest {
             throw new SkipException("This test runs only on " + platform);
         }
     }
+    // #endregion
 }

@@ -8,8 +8,9 @@ import java.util.Properties;
 
 /**
  * Reads settings from config.properties.
- * A value passed on the command line (-Dkey=value) always wins over the file,
- * so the same project can run on Android, iOS or a different device without editing code.
+ * A value passed on the command line (-Dkey=value) or in an environment variable
+ * wins over the file, so the same project can run on Android, iOS, another device
+ * or a cloud device farm without editing code.
  */
 public final class ConfigReader {
 
@@ -41,8 +42,9 @@ public final class ConfigReader {
      * Returns the value for a key. Order of priority:
      * 1. a value set for this test thread (from testng.xml parameters in a parallel run),
      * 2. the command line (-Dkey=value),
-     * 3. config.properties,
-     * 4. "" if the key is missing everywhere.
+     * 3. an environment variable: appium.url is read from APPIUM_URL,
+     * 4. config.properties,
+     * 5. "" if the key is missing everywhere.
      */
     public static String get(String key) {
         String fromThread = THREAD_VALUES.get().get(key);
@@ -52,6 +54,10 @@ public final class ConfigReader {
         String fromCommandLine = System.getProperty(key);
         if (fromCommandLine != null && !fromCommandLine.isBlank()) {
             return fromCommandLine.trim();
+        }
+        String fromEnvironment = System.getenv(key.toUpperCase().replace('.', '_'));
+        if (fromEnvironment != null && !fromEnvironment.isBlank()) {
+            return fromEnvironment.trim();
         }
         return PROPS.getProperty(key, "").trim();
     }

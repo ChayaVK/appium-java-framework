@@ -39,6 +39,14 @@ public final class ExtentManager {
         return TEST.get();
     }
 
+    /** Adds one step line to the current test's report entry, if a test is running. */
+    public static void step(String message) {
+        ExtentTest test = TEST.get();
+        if (test != null) {
+            test.info(message);
+        }
+    }
+
     public static synchronized void flush() {
         if (extent != null) {
             extent.flush();

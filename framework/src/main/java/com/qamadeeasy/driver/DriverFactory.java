@@ -26,6 +26,7 @@ public final class DriverFactory {
 
     private DriverFactory() {}
 
+    // #region create
     public static AppiumDriver createDriver() {
         URL server = serverUrl();
         if (ConfigReader.isAndroid()) {
@@ -40,7 +41,9 @@ public final class DriverFactory {
             "platform must be android or ios, but was: " + ConfigReader.platform()
         );
     }
+    // #endregion
 
+    // #region android
     static UiAutomator2Options androidOptions() {
         UiAutomator2Options options = new UiAutomator2Options()
             .setDeviceName(ConfigReader.get("android.deviceName"))
@@ -57,7 +60,9 @@ public final class DriverFactory {
         }
         return options;
     }
+    // #endregion
 
+    // #region ios
     static XCUITestOptions iosOptions() {
         XCUITestOptions options = new XCUITestOptions()
             .setDeviceName(ConfigReader.get("ios.deviceName"))
@@ -84,9 +89,18 @@ public final class DriverFactory {
         }
         return options;
     }
+    // #endregion
 
-    /** Turns "apps/QAMadeEasyShop.apk" into a full path, so Appium can find the file. */
+    // #region app
+    /**
+     * Turns "apps/QAMadeEasyShop.apk" into a full path, so Appium can find the file.
+     * An app already uploaded to a cloud device farm (for example "bs://1a2b3c")
+     * or a download link is passed on unchanged.
+     */
     private static String appPath(String path) {
+        if (path.contains("://")) {
+            return path;
+        }
         File file = new File(path);
         if (!file.exists()) {
             throw new IllegalStateException(
@@ -99,6 +113,7 @@ public final class DriverFactory {
         }
         return file.getAbsolutePath();
     }
+    // #endregion
 
     private static URL serverUrl() {
         try {

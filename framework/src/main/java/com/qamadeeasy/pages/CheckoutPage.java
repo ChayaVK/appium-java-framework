@@ -36,6 +36,7 @@ public class CheckoutPage extends BasePage {
         return this;
     }
 
+    // #region fill
     /** Fills all four fields; empty values are skipped, so validation can be tested. */
     public CheckoutPage fillDetails(
         String name,
@@ -60,6 +61,7 @@ public class CheckoutPage extends BasePage {
     public String selectedPayment() {
         return text(SELECTED_PAYMENT);
     }
+    // #endregion
 
     public String codFee() {
         scrollTo(CHECKOUT_COD_FEE, 4);
@@ -71,6 +73,7 @@ public class CheckoutPage extends BasePage {
         return text(CHECKOUT_TO_PAY);
     }
 
+    // #region place
     /** Taps Place order. Use orderPlaced() or errorFor() afterwards to check the result. */
     public CheckoutPage tapPlaceOrder() {
         hideKeyboard();
@@ -93,4 +96,5 @@ public class CheckoutPage extends BasePage {
         }
         return text(errorId);
     }
+    // #endregion
 }

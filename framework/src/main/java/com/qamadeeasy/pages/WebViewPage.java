@@ -24,17 +24,15 @@ public class WebViewPage extends BasePage {
         return text(WEBVIEW_NATIVE_LABEL);
     }
 
-    /**
-     * All contexts Appium can see, for example [NATIVE_APP, WEBVIEW_com.qamadeeasy.shop].
-     */
+    /** All contexts Appium can see, such as [NATIVE_APP, WEBVIEW_com.qamadeeasy.shop]. */
     public Set<String> availableContexts() {
         return contexts().getContextHandles();
     }
 
     /** Waits until the web view is ready, then switches into it. */
     public WebViewPage switchToWebView() {
-        // The web view context can take a few seconds to appear, especially on iOS, so
-        // allow up to 30 seconds
+        // The web view context can take a few seconds to appear, especially on iOS,
+        // so allow up to 30 seconds
         String webContext = new WebDriverWait(driver, Duration.ofSeconds(30)).until(d ->
             contexts()
                 .getContextHandles()
@@ -61,11 +59,8 @@ public class WebViewPage extends BasePage {
     // On Android, By.id("web-title") is rejected inside a web view with "invalid locator",
     // because the browser driver there accepts only CSS, XPath, link text and tag name.
     public String webTitle() {
-        return wait
-            .until(
-                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#web-title"))
-            )
-            .getText();
+        By title = By.cssSelector("#web-title");
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(title)).getText();
     }
 
     public WebViewPage greet(String name) {
