@@ -8,8 +8,8 @@ for run in "$@"; do
   key=${run%%|*}; args=${run#*|}
   echo "===OUT p3-$key"
   echo "\$ mvn test $args"
-  T=""; command -v timeout >/dev/null && T="timeout 900"
-  $T mvn -B test $args 2>&1
+  # stop a run that hangs after 15 minutes (perl works on both Linux and macOS)
+  perl -e 'alarm shift; exec @ARGV' 900 mvn -B test $args 2>&1
   rc=$?
   mkdir -p ../testng-reports
   cp target/surefire-reports/emailable-report.html "../testng-reports/$key.html" 2>/dev/null

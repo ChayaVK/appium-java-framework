@@ -52,7 +52,7 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +81,7 @@ jobs:
           xcrun simctl boot "$UDID2" || true
           xcrun simctl bootstatus "$UDID2" -b
       - name: Build WebDriverAgent
-        run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
+        run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" > wda-build.log 2>&1 || tail -40 wda-build.log
       - name: Run the guide code
         run: |
           appium --log appium.log > /dev/null 2>&1 &

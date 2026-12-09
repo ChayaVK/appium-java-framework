@@ -30,6 +30,7 @@ public class ParallelTest {
         XCUITestOptions options = new XCUITestOptions()
                 .setDeviceName(deviceName)                      // a different simulator
                 .setWdaLocalPort(Integer.parseInt(wdaPort))     // a different port
+                .setDerivedDataPath("/tmp/wda-" + wdaPort)      // its own WDA build folder
                 .setApp(new File("apps/QAMadeEasyShop.app").getAbsolutePath())
                 .setWdaLaunchTimeout(Duration.ofMinutes(5));
         DRIVER.set(new IOSDriver(new URL("http://127.0.0.1:4723"), options));
