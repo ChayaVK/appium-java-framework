@@ -16,7 +16,7 @@ public class FirstIosScript {
         XCUITestOptions options = new XCUITestOptions()
                 .setDeviceName("iPhone 16")
                 .setApp(new File("apps/QAMadeEasyShop.app").getAbsolutePath())
-                .setWdaLaunchTimeout(Duration.ofMinutes(5));   // first run builds WebDriverAgent
+                .setWdaLaunchTimeout(Duration.ofMinutes(5));   // for the first run
 
         // 2. Start a session on the iPhone simulator
         IOSDriver driver = new IOSDriver(new URL("http://127.0.0.1:4723"), options);
@@ -25,7 +25,8 @@ public class FirstIosScript {
         // 3. The same steps and the same accessibility IDs as on Android
         driver.findElement(AppiumBy.accessibilityId("username_input")).sendKeys("qauser");
         // "\n" at the end presses the keyboard's Done key, which also closes the keyboard
-        driver.findElement(AppiumBy.accessibilityId("password_input")).sendKeys("Pass@123\n");
+        driver.findElement(AppiumBy.accessibilityId("password_input"))
+                .sendKeys("Pass@123\n");
         driver.findElement(AppiumBy.accessibilityId("login_button")).click();
 
         // 4. Check where we landed

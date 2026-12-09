@@ -15,8 +15,10 @@ public class SafeScript {
                 .setApp(new File("apps/QAMadeEasyShop.apk").getAbsolutePath());
         AndroidDriver driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
         try {
-            driver.findElement(AppiumBy.accessibilityId("username_input")).sendKeys("qauser");
-            driver.findElement(AppiumBy.accessibilityId("password_input")).sendKeys("Pass@123");
+            driver.findElement(AppiumBy.accessibilityId("username_input"))
+                    .sendKeys("qauser");
+            driver.findElement(AppiumBy.accessibilityId("password_input"))
+                    .sendKeys("Pass@123");
             driver.hideKeyboard();
             // a typo in the ID: login_buton instead of login_button
             driver.findElement(AppiumBy.accessibilityId("login_buton")).click();
