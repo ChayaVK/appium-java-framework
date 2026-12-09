@@ -1,6 +1,7 @@
 package com.qamadeeasy.appium.ch09;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.appmanagement.ApplicationState;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
 import org.openqa.selenium.By;
@@ -58,7 +59,12 @@ public class IosAppCommands {
 
             // 3. iPhones have no Back key: press the Home button, then bring the app back
             driver.executeScript("mobile: pressButton", Map.of("name", "home"));
-            System.out.println("3. After Home: " + driver.queryAppState(APP));
+            // The app takes a moment to leave the screen, so wait for its state to change
+            ApplicationState state = wait.until(d -> {
+                ApplicationState now = driver.queryAppState(APP);
+                return now == ApplicationState.RUNNING_IN_FOREGROUND ? null : now;
+            });
+            System.out.println("3. After Home: " + state);
             driver.activateApp(APP);
             System.out.println("   After activateApp: " + text("product_count"));
 

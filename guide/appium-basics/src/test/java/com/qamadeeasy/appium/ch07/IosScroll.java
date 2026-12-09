@@ -46,22 +46,26 @@ public class IosScroll {
             WebElement item30 = driver.findElement(id("list_item_30"));
             System.out.println("1. Item 30 found, isDisplayed: " + item30.isDisplayed());
 
-            // 2. mobile: scroll with toVisible scrolls until that element is on the screen
-            driver.executeScript("mobile: scroll", Map.of(
-                    "elementId", ((RemoteWebElement) item30).getId(), "toVisible", true));
-            System.out.println("2. After scroll, isDisplayed: " + item30.isDisplayed()
-                    + ", text: " + item30.getText());
-
-            // 3. mobile: scroll with a direction moves one screen at a time
+            // 2. mobile: scroll moves the list one screen at a time, in a direction
             String list = ((RemoteWebElement) driver.findElement(id("long_list"))).getId();
-            WebElement end = driver.findElement(id("end_of_list"));
             int scrolls = 0;
+            while (!item30.isDisplayed() && scrolls < 15) {
+                driver.executeScript("mobile: scroll", Map.of("elementId", list,
+                        "direction", "down"));
+                scrolls++;
+            }
+            System.out.println("2. After " + scrolls + " scroll(s), isDisplayed: "
+                    + item30.isDisplayed() + ", text: " + item30.getText());
+
+            // 3. Keep going until the end of the list is on the screen
+            WebElement end = driver.findElement(id("end_of_list"));
+            scrolls = 0;
             while (!end.isDisplayed() && scrolls < 15) {
                 driver.executeScript("mobile: scroll", Map.of("elementId", list,
                         "direction", "down"));
                 scrolls++;
             }
-            System.out.println("3. Scrolled " + scrolls + " time(s), end text: "
+            System.out.println("3. Scrolled " + scrolls + " more time(s), end text: "
                     + end.getText());
         } finally {
             driver.quit();
