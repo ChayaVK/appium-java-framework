@@ -17,8 +17,10 @@ public class ProductButtons {
                 .setApp(new File("apps/QAMadeEasyShop.apk").getAbsolutePath());
         AndroidDriver driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
         try {
-            driver.findElement(AppiumBy.accessibilityId("username_input")).sendKeys("qauser");
-            driver.findElement(AppiumBy.accessibilityId("password_input")).sendKeys("Pass@123");
+            driver.findElement(AppiumBy.accessibilityId("username_input"))
+                    .sendKeys("qauser");
+            driver.findElement(AppiumBy.accessibilityId("password_input"))
+                    .sendKeys("Pass@123");
             driver.hideKeyboard();
             driver.findElement(AppiumBy.accessibilityId("login_button")).click();
             Thread.sleep(3000);
@@ -32,7 +34,8 @@ public class ProductButtons {
             }
 
             // One product, found by its own ID (product 5 is the first in A to Z order)
-            WebElement speaker = driver.findElement(AppiumBy.accessibilityId("product_name_5"));
+            WebElement speaker = driver.findElement(
+                    AppiumBy.accessibilityId("product_name_5"));
             System.out.println("Product 5: " + speaker.getText());
         } finally {
             driver.quit();

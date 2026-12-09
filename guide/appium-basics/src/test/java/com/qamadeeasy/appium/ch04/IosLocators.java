@@ -51,7 +51,8 @@ public class IosLocators {
                     + secure.size() + " password box");
 
             // 7. findElements with no match returns an empty list, not an error
-            List<WebElement> none = driver.findElements(AppiumBy.accessibilityId("no_such_element"));
+            List<WebElement> none = driver.findElements(
+                    AppiumBy.accessibilityId("no_such_element"));
             System.out.println("7. missing element  -> " + none.size() + " found");
         } finally {
             driver.quit();

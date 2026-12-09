@@ -26,7 +26,7 @@ public class AndroidLocators {
                     "new UiSelector().resourceId(\"login_button\")"));
             System.out.println("2. resourceId       -> " + byResId.getText());
 
-            // 3. AppiumBy.id adds the package name in front: com.qamadeeasy.shop:id/login_button
+            // 3. AppiumBy.id looks for com.qamadeeasy.shop:id/login_button
             List<WebElement> byId = driver.findElements(AppiumBy.id("login_button"));
             System.out.println("3. id               -> " + byId.size() + " found");
 
@@ -41,11 +41,13 @@ public class AndroidLocators {
             System.out.println("5. xpath            -> " + title.getText());
 
             // 6. Class name: every text box on the screen
-            List<WebElement> boxes = driver.findElements(AppiumBy.className("android.widget.EditText"));
+            List<WebElement> boxes = driver.findElements(
+                    AppiumBy.className("android.widget.EditText"));
             System.out.println("6. className        -> " + boxes.size() + " text boxes");
 
             // 7. findElements with no match returns an empty list, not an error
-            List<WebElement> none = driver.findElements(AppiumBy.accessibilityId("no_such_element"));
+            List<WebElement> none = driver.findElements(
+                    AppiumBy.accessibilityId("no_such_element"));
             System.out.println("7. missing element  -> " + none.size() + " found");
         } finally {
             driver.quit();
