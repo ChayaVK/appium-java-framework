@@ -22,7 +22,7 @@ echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "=
   com.qamadeeasy.appium.ch07.AndroidGestures com.qamadeeasy.appium.ch07.FingerActions \
   com.qamadeeasy.appium.ch07.AndroidScroll com.qamadeeasy.appium.ch08.AndroidAlerts \
   com.qamadeeasy.appium.ch09.AndroidAppCommands com.qamadeeasy.appium.ch10.AndroidWebView
-./guide/run-testng.sh "first|-Dtest=FirstTest" "login|-Dtest=LoginTest" \
+[ -f guide/ci-only-parallel ] || ./guide/run-testng.sh "first|-Dtest=FirstTest" "login|-Dtest=LoginTest" \
   "lifecycle|-Dsuite=lifecycle.xml" "hard|-Dtest=HardAssertTest" "soft|-Dtest=SoftAssertTest" \
   "attrs|-Dtest=AttributesTest" "depends|-Dtest=DependsTest" "suite|" \
   "packages|-Dsuite=packages.xml" "smoke|-Dsuite=smoke.xml" "regression|-Dsuite=regression.xml" \

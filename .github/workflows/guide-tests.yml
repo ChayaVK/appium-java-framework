@@ -76,6 +76,10 @@ jobs:
           UDID=$(xcrun simctl list devices available | grep -m1 "iPhone 16 (" | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
+          # a second simulator for the parallel demo in Part 3, booted now so it is ready in time
+          UDID2=$(xcrun simctl list devices available | grep -m1 "iPhone 16 Pro (" | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$UDID2" || true
+          xcrun simctl bootstatus "$UDID2" -b
       - name: Build WebDriverAgent
         run: appium driver run xcuitest build-wda -- --sdk=$(xcrun --sdk iphonesimulator --show-sdk-version) --name="iPhone 16" || true
       - name: Run the guide code
@@ -83,7 +87,11 @@ jobs:
           appium --log appium.log > /dev/null 2>&1 &
           sleep 8
           [ -f guide/ci-only-testng ] || ./guide/run-mains.sh com.qamadeeasy.appium.ch03.FirstIosScript com.qamadeeasy.appium.ch04.IosLocators com.qamadeeasy.appium.ch05.IosForms com.qamadeeasy.appium.ch06.IosWaits com.qamadeeasy.appium.ch07.IosGestures com.qamadeeasy.appium.ch07.IosScroll com.qamadeeasy.appium.ch08.IosAlerts com.qamadeeasy.appium.ch09.IosAppCommands com.qamadeeasy.appium.ch10.IosWebView
-          ./guide/run-testng.sh "shop-ios|-Dsuite=shop-suite.xml -Dplatform=ios" "logindata-ios|-Dtest=LoginDataTest -Dplatform=ios" "parallel|-Dsuite=parallel.xml"
+          if [ -f guide/ci-only-parallel ]; then
+            ./guide/run-testng.sh "parallel|-Dsuite=parallel.xml"
+          else
+            ./guide/run-testng.sh "shop-ios|-Dsuite=shop-suite.xml -Dplatform=ios" "logindata-ios|-Dtest=LoginDataTest -Dplatform=ios" "parallel|-Dsuite=parallel.xml"
+          fi
       - name: Save the TestNG reports
         if: always()
         uses: actions/upload-artifact@v4
