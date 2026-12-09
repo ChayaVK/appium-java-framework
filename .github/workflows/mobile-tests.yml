@@ -70,6 +70,12 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -read-only
           working-directory: framework
           script: ./ci/run-android-tests.sh ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
+      - name: Print the log file and report for the learning guide
+        if: always()
+        run: |
+          echo "===OUT fw-android-logfile"; cat logs/test-run.log 2>/dev/null; echo "===END fw-android-logfile"
+          echo "===OUT fw-android-extent"; cat reports/ExtentReport.html 2>/dev/null; echo "===END fw-android-extent"
+          ls -la screenshots 2>/dev/null || true
       - name: Upload report, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -127,10 +133,23 @@ jobs:
         run: |
           appium --log appium.log > /dev/null 2>&1 &
           sleep 8
-          mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=${{ inputs.suite || 'regression.xml' }} -Dprint.pagesource=${{ inputs.debug || 'false' }}
+          SUITE=${{ inputs.suite || 'regression.xml' }}
+          echo "===OUT fw-ios-${SUITE%.xml}"
+          echo "\$ mvn test -Dplatform=ios -Dsuite=$SUITE"
+          set +e
+          mvn -B test -Dplatform=ios -Dios.udid=$IOS_UDID -Dsuite=$SUITE -Dprint.pagesource=${{ inputs.debug || 'false' }}
+          STATUS=$?
+          echo "===END fw-ios-${SUITE%.xml}"
+          exit $STATUS
       - name: Show web view lines from the Appium log (debug runs only)
         if: failure() && inputs.debug
         run: grep -i -E "webview|context|remote debugger|inspector" appium.log | tail -80 || true
+      - name: Print the log file and report for the learning guide
+        if: always()
+        run: |
+          echo "===OUT fw-ios-logfile"; cat logs/test-run.log 2>/dev/null; echo "===END fw-ios-logfile"
+          echo "===OUT fw-ios-extent"; cat reports/ExtentReport.html 2>/dev/null; echo "===END fw-ios-extent"
+          ls -la screenshots 2>/dev/null || true
       - name: Upload report, screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
