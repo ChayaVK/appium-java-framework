@@ -1,0 +1,9 @@
+test,status,seconds
+LoginTest,PASS,3.2
+ScrollListTest,PASS,4.8
+AddToCartTest,FAIL,6.1
+CheckoutTest,PASS,9.4
+WebViewTest,SKIP,0
+GesturesTest,PASS,2.7
+BrokenLine,MAYBE,1.0
+AlertsTest,FAIL,7.3
