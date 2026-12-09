@@ -19,12 +19,12 @@ public class AndroidLocators {
         try {
             // 1. Accessibility ID: the first choice
             WebElement login = driver.findElement(AppiumBy.accessibilityId("login_button"));
-            System.out.println("1. accessibilityId  -> " + login.getText());
+            System.out.println("1. accessibilityId  -> " + login.getAttribute("class"));
 
             // 2. resource-id with a UiAutomator selector
             WebElement byResId = driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiSelector().resourceId(\"login_button\")"));
-            System.out.println("2. resourceId       -> " + byResId.getText());
+            System.out.println("2. resourceId       -> " + byResId.getAttribute("resource-id"));
 
             // 3. AppiumBy.id looks for com.qamadeeasy.shop:id/login_button
             List<WebElement> byId = driver.findElements(AppiumBy.id("login_button"));
