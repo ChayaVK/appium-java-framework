@@ -32,12 +32,8 @@ fi
 appium --log appium.log --allow-insecure uiautomator2:chromedriver_autodownload \
   > /dev/null 2>&1 &
 sleep 8
-# The ===OUT / ===END lines mark the run's output, so the learning guide can quote it
-echo "===OUT fw-android-${SUITE%.xml}"
-echo "\$ mvn test -Dplatform=android -Dsuite=$SUITE"
 mvn -B test -Dplatform=android -Dsuite="$SUITE" -Dprint.pagesource="$DEBUG"
 STATUS=$?
-echo "===END fw-android-${SUITE%.xml}"
 if [ "$DEBUG" = "true" ]; then
   echo "----- device log (app and React Native lines) -----"
   adb -s emulator-5554 logcat -d -t 400 \

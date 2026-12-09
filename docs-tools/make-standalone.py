@@ -32,6 +32,7 @@ out = out.replace("""    defaults:
 out = out.replace("        working-directory: .\n", '')
 out = out.replace("          working-directory: framework\n", '')
 out = out.replace('            framework/', '            ')
+out = out.replace('../docs-tools/guide-run-android.sh', './ci/run-android-tests.sh')
 out = out.replace('# The practice app is downloaded from the "app-latest" release (see build-app.yml).',
                   '# The practice app is downloaded from a release of this repository named\n'
                   '# "app-latest" (create it once and attach the app files, see Part 5).')

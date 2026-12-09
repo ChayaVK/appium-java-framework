@@ -80,7 +80,7 @@ jobs:
             -no-boot-anim -no-snapshot -read-only
           working-directory: framework
           script: >-
-            ./ci/run-android-tests.sh
+            ../docs-tools/guide-run-android.sh
             ${{ inputs.suite || 'regression.xml' }} ${{ inputs.debug || 'false' }}
       # #endregion
       # #region guide-android
