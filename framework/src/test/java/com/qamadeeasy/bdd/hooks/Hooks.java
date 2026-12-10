@@ -3,6 +3,7 @@ package com.qamadeeasy.bdd.hooks;
 import com.qamadeeasy.config.ConfigReader;
 import com.qamadeeasy.driver.DriverFactory;
 import com.qamadeeasy.driver.DriverManager;
+import com.qamadeeasy.utils.SystemPopups;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.InteractsWithApps;
 import io.appium.java_client.remote.SupportsContextSwitching;
@@ -31,6 +32,7 @@ public class Hooks {
         if (driver instanceof SupportsContextSwitching ctx) {
             ctx.context("NATIVE_APP");
         }
+        SystemPopups.close(driver); // an "isn't responding" pop-up would cover the app
         String appId = ConfigReader.isAndroid()
             ? ConfigReader.get("android.appPackage")
             : ConfigReader.get("ios.bundleId");

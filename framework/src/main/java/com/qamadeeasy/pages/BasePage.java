@@ -143,35 +143,39 @@ public abstract class BasePage {
 
     // #region scroll
     /**
-     * Scrolls down until the element is well inside the screen, at most maxSwipes swipes.
-     * Works on both platforms. "Displayed" alone is not enough: an element at the very
-     * bottom edge can count as displayed while a tap on it misses, so we also check its
-     * position. If the screen cannot scroll any further (the element stays in the same
-     * place after a swipe), the element is as far up as it can go.
+     * Scrolls until the element is well inside the screen (at most maxSwipes each way).
+     * "Displayed" alone is not enough: an element at the very bottom edge can count as
+     * displayed while a tap on it misses, so we also check its position.
+     * The element may be below the screen (scroll down) or above it (scroll up). When the
+     * position is unknown, we scroll down first, then up. If the element stays in the same
+     * place after a swipe, the screen cannot scroll further, so that is as good as it gets.
      */
     protected WebElement scrollTo(String automationId, int maxSwipes) {
         int screenHeight = driver.manage().window().getSize().getHeight();
+        int top = (int) (screenHeight * 0.12);
+        int bottom = (int) (screenHeight * 0.85);
         Integer lastY = null;
-        for (int i = 0; i <= maxSwipes; i++) {
+        for (int i = 0; i <= 2 * maxSwipes; i++) {
             List<WebElement> found = driver.findElements(id(automationId));
-            if (!found.isEmpty() && found.get(0).isDisplayed()) {
+            boolean goUp = i > maxSwipes; // not found going down: try going up
+            if (!found.isEmpty()) {
                 Rectangle r = found.get(0).getRect();
-                boolean wellInside =
-                    r.getY() > screenHeight * 0.12 &&
-                    r.getY() + r.getHeight() < screenHeight * 0.85;
-                if (wellInside || (lastY != null && lastY == r.getY())) {
+                boolean wellInside = r.getY() > top && r.getY() + r.getHeight() < bottom;
+                boolean displayed = found.get(0).isDisplayed();
+                if (displayed && (wellInside || (lastY != null && lastY == r.getY()))) {
                     return found.get(0);
                 }
                 lastY = r.getY();
+                goUp = r.getY() <= top; // above the screen (iOS lists off-screen rows)
             }
-            Gestures.scrollDown(driver);
-        }
-        List<WebElement> last = driver.findElements(id(automationId));
-        if (!last.isEmpty() && last.get(0).isDisplayed()) {
-            return last.get(0);
+            if (goUp) {
+                Gestures.scrollUp(driver);
+            } else {
+                Gestures.scrollDown(driver);
+            }
         }
         throw new TimeoutException(
-            "Element '" + automationId + "' not found after " + maxSwipes + " swipes"
+            "Element '" + automationId + "' not found after " + 2 * maxSwipes + " swipes"
         );
     }
     // #endregion

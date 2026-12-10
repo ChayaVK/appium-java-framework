@@ -5,12 +5,10 @@ import com.qamadeeasy.driver.DriverFactory;
 import com.qamadeeasy.driver.DriverManager;
 import com.qamadeeasy.pages.LoginPage;
 import com.qamadeeasy.pages.ProductsPage;
+import com.qamadeeasy.utils.SystemPopups;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.InteractsWithApps;
 import io.appium.java_client.remote.SupportsContextSwitching;
-import java.util.List;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.SkipException;
 import org.testng.annotations.AfterClass;
@@ -72,7 +70,7 @@ public abstract class BaseTest {
                 ctx.context("NATIVE_APP");
             }
         }
-        closeSystemPopups();
+        SystemPopups.close(driver); // an "isn't responding" pop-up would cover the app
         String appId = ConfigReader.isAndroid()
             ? ConfigReader.get("android.appPackage")
             : ConfigReader.get("ios.bundleId");
@@ -80,28 +78,6 @@ public abstract class BaseTest {
         ((InteractsWithApps) driver).activateApp(appId);
     }
     // #endregion
-
-    /**
-     * Android sometimes shows a system pop-up such as "Pixel Launcher isn't responding",
-     * especially on slow emulators. It covers the app, so every locator fails.
-     * If one is open, tap its "Wait" button. findElements returns an empty list (no error)
-     * when there is none.
-     */
-    protected void closeSystemPopups() {
-        if (!ConfigReader.isAndroid()) {
-            return;
-        }
-        AppiumDriver driver = DriverManager.getDriver();
-        for (int i = 0; i < 3; i++) {
-            List<WebElement> waitButtons = driver.findElements(
-                By.id("android:id/aerr_wait")
-            );
-            if (waitButtons.isEmpty()) {
-                return;
-            }
-            waitButtons.get(0).click();
-        }
-    }
 
     // #region helpers
     @AfterClass(alwaysRun = true)
