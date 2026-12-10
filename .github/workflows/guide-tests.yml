@@ -52,8 +52,8 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    # skipped while only Part 3's parallel demo (Android) is being run
-    if: hashFiles('guide/ci-only-parallel') == ''
+    # a commit message with [android only] skips the iOS job
+    if: ${{ !contains(github.event.head_commit.message, '[android only]') }}
     runs-on: macos-15
     timeout-minutes: 75
     steps:
