@@ -17,6 +17,7 @@ echo "===OUT server-status"; curl -s http://127.0.0.1:4723/status; echo; echo "=
 if [ -f guide/ci-only-parallel ]; then
   # Part 3's parallel demo needs a second emulator, from the same virtual device, on port 5556
   EMULATOR="$ANDROID_HOME/emulator/emulator"; AVD=$("$EMULATOR" -list-avds | head -1)
+  echo "Starting a second emulator from $AVD on port 5556"
   nohup "$EMULATOR" -avd "$AVD" -port 5556 -read-only -no-window -gpu swiftshader_indirect \
     -noaudio -no-boot-anim -no-snapshot > emulator2.log 2>&1 &
   timeout 300 adb -s emulator-5556 wait-for-device
@@ -26,6 +27,7 @@ if [ -f guide/ci-only-parallel ]; then
   done
   adb -s emulator-5556 shell settings put global hide_error_dialogs 1
   echo "===OUT p3-devices"; adb devices; echo "===END p3-devices"
+  tail -20 emulator2.log
   ./guide/run-testng.sh "onebyone|-Dsuite=one-by-one.xml" "parallel|-Dsuite=parallel.xml"
   exit 0
 fi
