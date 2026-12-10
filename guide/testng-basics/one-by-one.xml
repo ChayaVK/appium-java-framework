@@ -1,15 +1,15 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="One By One Suite">
-    <test name="iPhone 16">
-        <parameter name="deviceName" value="iPhone 16"/>
-        <parameter name="wdaPort" value="8100"/>
+    <test name="emulator-5554">
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="systemPort" value="8200"/>
         <classes>
             <class name="com.qamadeeasy.testng.ch10.ParallelTest"/>
         </classes>
     </test>
-    <test name="iPhone 16 Pro">
-        <parameter name="deviceName" value="iPhone 16 Pro"/>
-        <parameter name="wdaPort" value="8101"/>
+    <test name="emulator-5556">
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="systemPort" value="8201"/>
         <classes>
             <class name="com.qamadeeasy.testng.ch10.ParallelTest"/>
         </classes>
